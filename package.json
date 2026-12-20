@@ -1,6 +1,6 @@
 {
   "name": "blog-server",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "个人博客后端（零依赖 Node.js）",
   "main": "server.js",

@@ -117,6 +117,27 @@
 
   .status{font-size:12px;color:var(--muted);text-align:center;margin:-6px 0 10px}
 
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .1s}
+  .posts-tools{display:flex;gap:8px;margin-bottom:12px}
+  .posts-tools .search-box{margin-bottom:0;flex:1}
+  .random-btn{border:1px solid var(--line);background:var(--card);color:var(--text);
+    border-radius:10px;padding:0 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .random-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .reader-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .reader-actions button{border:1px solid var(--line);background:var(--card);color:var(--text);
+    border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
+  .reader-actions button:hover{border-color:var(--accent);color:var(--accent)}
+  .reader-actions button.liked{border-color:var(--accent);color:var(--accent)}
+  .reader-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;
+    padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
+  .reader-nav a{color:var(--accent);cursor:pointer;text-decoration:none;max-width:48%}
+  .reader-nav span{color:var(--muted)}
+  .site-stats{font-size:12px;color:var(--muted);text-align:center;margin-bottom:6px}
+  .changelog{margin:0;padding-left:18px}
+  .changelog li{font-size:14px;color:var(--muted);margin-bottom:6px}
+  .changelog strong{color:var(--text)}
+
   @media (max-width:480px){
     h1{font-size:24px}
     .hero{padding-top:36px}
@@ -124,6 +145,8 @@
 </style>
 </head>
 <body>
+
+<div class="progress" id="progressBar"></div>
 
 <nav>
   <div class="nav-inner">
@@ -193,7 +216,10 @@
 
   <section id="posts">
     <h2>文章</h2>
-    <input class="search-box" id="searchBox" placeholder="搜索文章标题或内容…" oninput="renderPosts()">
+    <div class="posts-tools">
+      <input class="search-box" id="searchBox" placeholder="搜索文章标题或内容…" oninput="renderPosts()">
+      <button class="random-btn" onclick="randomPost()">🎲 随便看看</button>
+    </div>
     <div class="status" id="modeHint"></div>
     <div id="postList"></div>
   </section>
@@ -225,7 +251,20 @@
     </div>
   </section>
 
-  <footer>© 2026 大肥鱼 · 用 ❤️ 和原生 HTML 搭建</footer>
+  <section id="changelog">
+    <h2>更新日志</h2>
+    <div class="card">
+      <ul class="changelog">
+        <li><strong>v2.0.0</strong>：新增顶部阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计。</li>
+        <li><strong>v1.0.0</strong>：博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="site-stats" id="siteStats"></div>
+    © 2026 大肥鱼 · 用 ❤️ 和原生 HTML 搭建
+  </footer>
 </div>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeReader()">
@@ -234,6 +273,11 @@
     <h3 id="readerTitle"></h3>
     <div class="meta" id="readerMeta"></div>
     <div id="readerBody"></div>
+    <div class="reader-actions">
+      <button id="likeBtn" onclick="toggleLike()">👍 点赞</button>
+      <button onclick="copyPostLink()">🔗 复制文章链接</button>
+    </div>
+    <div class="reader-nav" id="readerNav"></div>
   </div>
 </div>
 
@@ -442,7 +486,7 @@
         var idx = POSTS.indexOf(p);
         html += '<button class="card post" onclick="openReader(' + idx + ')">'
           + '<h3>' + esc(p.title) + '</h3>'
-          + '<div class="meta">' + esc(p.date) + ' · ' + esc(p.tag) + '</div>'
+          + '<div class="meta">' + esc(p.date) + ' · ' + esc(p.tag) + ' · 约 ' + readMinutes(p) + ' 分钟</div>'
           + '<p>' + esc(p.summary) + '</p>'
           + '<span class="more">阅读全文 →</span></button>';
       });
@@ -470,14 +514,71 @@
   }
 
   /* ===== 阅读弹层 ===== */
+  var currentIndex = -1;
+
+  function charCount(p){
+    return (p.body || []).join("").replace(/\s/g, "").length;
+  }
+  function readMinutes(p){
+    return Math.max(1, Math.round(charCount(p) / 300));
+  }
+  function likeKey(id){ return "blog-like-" + id; }
+  function isLiked(id){ return localStorage.getItem(likeKey(id)) === "1"; }
+
+  function renderLike(){
+    var p = POSTS[currentIndex];
+    if(!p) return;
+    var btn = document.getElementById("likeBtn");
+    btn.textContent = isLiked(p.id) ? "❤️ 已点赞" : "👍 点赞";
+    btn.classList.toggle("liked", isLiked(p.id));
+  }
+  function toggleLike(){
+    var p = POSTS[currentIndex];
+    if(!p) return;
+    localStorage.setItem(likeKey(p.id), isLiked(p.id) ? "0" : "1");
+    renderLike();
+    toast(isLiked(p.id) ? "感谢点赞" : "已取消点赞");
+  }
+  function copyPostLink(){
+    var p = POSTS[currentIndex];
+    if(!p) return;
+    var url = location.href.split("#")[0] + "#post-" + p.id;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast("文章链接已复制"); });
+    } else {
+      toast("文章链接：" + url);
+    }
+  }
+  function randomPost(){
+    if(!POSTS.length) return;
+    openReader(Math.floor(Math.random() * POSTS.length));
+  }
+  function renderReaderNav(){
+    var p = POSTS[currentIndex];
+    if(!p) return;
+    var prev = POSTS[currentIndex - 1];
+    var next = POSTS[currentIndex + 1];
+    var html = prev
+      ? '<a onclick="openReader(' + (currentIndex - 1) + ')">← ' + esc(prev.title) + '</a>'
+      : '<span>已经是第一篇</span>';
+    html += next
+      ? '<a onclick="openReader(' + (currentIndex + 1) + ')">' + esc(next.title) + ' →</a>'
+      : '<span>已经是最后一篇</span>';
+    document.getElementById("readerNav").innerHTML = html;
+  }
+
   function openReader(i){
     var p = POSTS[i];
     if(!p) return;
+    currentIndex = i;
     document.getElementById("readerTitle").textContent = p.title;
-    document.getElementById("readerMeta").textContent = p.date + " · " + p.tag;
+    document.getElementById("readerMeta").textContent = p.date + " · " + p.tag
+      + " · 约 " + readMinutes(p) + " 分钟 · " + charCount(p) + " 字";
     document.getElementById("readerBody").innerHTML = (p.body || []).map(function(line){
       return "<p>" + esc(line) + "</p>";
     }).join("");
+    renderLike();
+    renderReaderNav();
     document.getElementById("overlay").classList.add("show");
     document.body.style.overflow = "hidden";
   }
@@ -517,12 +618,16 @@
       setModeHint(true);
       renderPosts();
       renderArchive();
+      renderStats();
+      openFromHash();
     }).catch(function(){
       POSTS = FALLBACK_POSTS.slice();
       USE_API = false;
       setModeHint(false);
       renderPosts();
       renderArchive();
+      renderStats();
+      openFromHash();
     });
   }
 
@@ -640,10 +745,32 @@
     });
   }
 
-  /* ===== 回到顶部 ===== */
+  /* ===== 回到顶部 + 阅读进度 ===== */
   window.addEventListener("scroll", function(){
     document.getElementById("topBtn").classList.toggle("show", window.scrollY > 300);
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0;
+    document.getElementById("progressBar").style.width = pct + "%";
   });
+
+  /* ===== 站点统计 ===== */
+  function renderStats(){
+    if(!POSTS.length) return;
+    var total = 0;
+    POSTS.forEach(function(p){ total += charCount(p); });
+    var latest = POSTS.reduce(function(a, p){ return p.date > a ? p.date : a; }, "");
+    document.getElementById("siteStats").textContent =
+      "共 " + POSTS.length + " 篇文章 · " + total + " 字 · 最后更新 " + latest;
+  }
+
+  /* ===== 深链：#post-xxx ===== */
+  function openFromHash(){
+    if(location.hash.indexOf("#post-") !== 0) return;
+    var pid = location.hash.slice(6);
+    var idx = POSTS.findIndex(function(x){ return x.id === pid; });
+    if(idx > -1) openReader(idx);
+  }
 
   /* ===== 初始化 ===== */
   (function(){
@@ -653,6 +780,7 @@
     renderPosts();
     renderArchive();
     renderGuests();
+    renderStats();
     loadPosts();
     loadGuests();
   })();

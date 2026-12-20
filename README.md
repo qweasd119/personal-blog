@@ -4,7 +4,7 @@
 
 ## 下载
 
-📦 **[⬇️ 直接下载 personal-blog.zip](https://github.com/qweasd119/personal-blog/releases/download/v1.0.0/personal-blog.zip)**（约 23 KB，解压后运行 `node server.js`）
+📦 **[⬇️ 直接下载 personal-blog.zip](https://github.com/qweasd119/personal-blog/releases/latest/download/personal-blog.zip)**（约 24 KB，解压后运行 `node server.js`）
 
 或者克隆仓库：
 
@@ -19,8 +19,15 @@ git clone https://github.com/qweasd119/personal-blog.git
 - 文章列表、阅读全文、关键词搜索、标签筛选、按年份归档
 - 留言板（数据持久化到 JSON 文件）
 - 明暗主题切换，跟随系统
+- 顶部阅读进度条、阅读时长估算、文章点赞、随机读一篇
+- 上一篇 / 下一篇、复制文章链接、站点统计
 - 纯原生 HTML/CSS/JS，无构建步骤、无第三方依赖
 - REST API，支持增删文章和留言
+
+## 更新日志
+
+- **v2.0.0**：新增阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计
+- **v1.0.0**：博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题
 
 ## 开源协议
 

@@ -190,7 +190,7 @@ async function handleApi(req, res, url) {
 
   // GET /api/health
   if (parts[1] === 'health' && method === 'GET') {
-    return sendJson(res, 200, { ok: true, time: nowText(), version: '1.0.0' });
+    return sendJson(res, 200, { ok: true, time: nowText(), version: '2.0.0' });
   }
 
   // /api/posts
