@@ -22,11 +22,14 @@ git clone https://github.com/qweasd119/personal-blog.git
 - 三套主题配色（靛蓝 / 青绿 / 暖橙）、顶部滚动公告条、首页问候语与「今日一句」
 - 顶部阅读进度条、阅读时长估算、文章点赞、随机读一篇
 - 上一篇 / 下一篇、复制文章链接、站点统计
+- 文章收藏与「⭐ 收藏」筛选、最近阅读、正文三档字号调节、文章阅读量统计、按 `/` 快速搜索
+- 首页渐变横幅、文章彩色封面、阅读排行 TOP5、标签云
 - 纯原生 HTML/CSS/JS，无构建步骤、无第三方依赖
 - REST API，支持增删文章和留言
 
 ## 更新日志
 
+- **v3.0.0**：首页渐变横幅改版、文章彩色封面、阅读排行 TOP5、标签云、文章收藏与收藏筛选、最近阅读、正文三档字号调节、文章阅读量统计、按 `/` 快速搜索
 - **v2.0.0**：全新首页（问候语、今日一句、版本徽章）、滚动公告条、三套主题配色、阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计
 - **v1.0.0**：博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题
 
@@ -52,7 +55,8 @@ blog-server/
 ├─ public/index.html   博客前端页面
 └─ data/
    ├─ posts.json       文章数据（首次启动自动生成示例）
-   └─ guestbook.json   留言数据
+   ├─ guestbook.json   留言数据
+   └─ views.json       文章阅读量（自动生成）
 ```
 
 ## 接口
@@ -64,6 +68,8 @@ blog-server/
 | GET | `/api/posts/:id` | 单篇文章 |
 | POST | `/api/posts` | 新增文章 `{title, tag, summary, body:[...]}` |
 | DELETE | `/api/posts/:id` | 删除文章 |
+| GET | `/api/views` | 全部文章阅读量 `{文章id: 次数}` |
+| POST | `/api/posts/:id/view` | 给某篇文章阅读量 +1 |
 | GET | `/api/guestbook` | 留言列表 |
 | POST | `/api/guestbook` | 发留言 `{name, text}` |
 | DELETE | `/api/guestbook/:id` | 删除留言 |

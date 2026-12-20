@@ -46,22 +46,38 @@
     animation:ann-scroll 22s linear infinite}
   @keyframes ann-scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
-  header.hero{padding:46px 0 28px;text-align:center}
+  header.hero{padding:40px 22px 30px;text-align:center;border-radius:24px;margin:16px 0 4px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    box-shadow:0 16px 40px rgba(79,70,229,.28);position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    background:rgba(255,255,255,.14);top:-90px;right:-60px;pointer-events:none}
   .avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:34px;font-weight:700;box-shadow:0 8px 24px rgba(79,70,229,.25)}
-  h1{font-size:28px;margin:0 0 6px}
-  .tagline{color:var(--muted);margin:0 0 18px;font-size:15px}
-  .greet{margin:0 0 4px;font-size:13px;color:var(--accent);font-weight:600}
-  .ver-badge{font-size:11px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    background:#fff;display:flex;align-items:center;justify-content:center;
+    color:var(--accent);font-size:34px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.18);position:relative;z-index:1}
+  h1{font-size:28px;margin:0 0 6px;color:#fff;position:relative;z-index:1}
+  .tagline{color:rgba(255,255,255,.85);margin:0 0 18px;font-size:15px}
+  .greet{margin:0 0 4px;font-size:13px;color:rgba(255,255,255,.92);font-weight:600}
+  .ver-badge{font-size:11px;font-weight:600;color:var(--accent);background:#fff;
     border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:4px}
-  .daily-quote{margin:14px auto 0;max-width:520px;font-size:13px;color:var(--muted);
-    border-left:3px solid var(--accent);padding:4px 10px;text-align:left;background:var(--card);border-radius:0 8px 8px 0}
+  .daily-quote{margin:14px auto 0;max-width:520px;font-size:13px;color:#fff;
+    border-left:3px solid rgba(255,255,255,.7);padding:4px 10px;text-align:left;
+    background:rgba(255,255,255,.16);border-radius:0 8px 8px 0}
   .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   .tag{font-size:12px;padding:4px 12px;border-radius:999px;
     background:var(--card);border:1px solid var(--line);color:var(--muted);cursor:pointer}
   .tag.active{border-color:var(--accent);color:var(--accent)}
+  header.hero .tag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+  header.hero .tag.active{background:#fff;border-color:#fff;color:var(--accent)}
+
+  .post-cover{height:86px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:34px;margin-bottom:10px;color:#fff}
+  .post-cover[data-tag="前端"]{background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+  .post-cover[data-tag="教程"]{background:linear-gradient(135deg,#0d9488,#22c55e)}
+  .post-cover[data-tag="生活"]{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+  .post-cover[data-tag="读书"]{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+  .post-cover[data-tag="随笔"]{background:linear-gradient(135deg,#0ea5e9,#14b8a6)}
+  .tagcloud .tag{margin:0 6px 6px 0}
+  .rank-num{font-weight:700;color:var(--accent);margin-right:6px}
 
   section{margin:36px 0}
   h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
@@ -122,7 +138,7 @@
     padding:24px;position:relative;margin:20px 0}
   .reader h3{margin:0 0 6px;font-size:20px}
   .reader .meta{font-size:12px;color:var(--muted);margin-bottom:14px}
-  .reader p{font-size:15px;color:var(--text)}
+  .reader p{font-size:var(--reader-fs,15px);color:var(--text)}
   .reader .close{position:absolute;top:12px;right:14px;border:none;background:transparent;
     color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
 
@@ -150,6 +166,11 @@
     border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
   .reader-actions button:hover{border-color:var(--accent);color:var(--accent)}
   .reader-actions button.liked{border-color:var(--accent);color:var(--accent)}
+  .reader-actions .views{margin-left:auto;font-size:12px;color:var(--muted);align-self:center}
+  .recent-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;
+    border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer}
+  .recent-item:hover{color:var(--accent)}
+  .recent-item span:last-child{color:var(--muted);font-size:12px;white-space:nowrap}
   .reader-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;
     padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
   .reader-nav a{color:var(--accent);cursor:pointer;text-decoration:none;max-width:48%}
@@ -170,7 +191,7 @@
 <div class="progress" id="progressBar"></div>
 
 <div class="announce" aria-hidden="true">
-  <div class="announce-track">🎉 博客 v2.0.0 已发布：阅读进度条 · 文章点赞 · 随机读一篇 · 三套主题配色 · 欢迎留言交流！</div>
+  <div class="announce-track">🎉 博客 v3.0.0 全新改版：渐变首页横幅 · 文章彩色封面 · 阅读排行 · 标签云 · 文章收藏 · 最近阅读 · 字号调节 · 阅读量统计 · 搜索快捷键 /</div>
 </div>
 
 <nav>
@@ -193,7 +214,7 @@
 <div class="wrap">
   <header class="hero" id="home">
     <div class="avatar">大</div>
-    <h1>大肥鱼 <span class="ver-badge">v2.0.0</span></h1>
+    <h1>大肥鱼 <span class="ver-badge">v3.0.0</span></h1>
     <p class="greet" id="greet"></p>
     <p class="tagline">前端开发者 · 摄影爱好者 · 偶尔写点东西</p>
     <div class="daily-quote" id="dailyQuote"></div>
@@ -204,6 +225,7 @@
       <span class="tag" data-tag="生活">生活</span>
       <span class="tag" data-tag="读书">读书</span>
       <span class="tag" data-tag="随笔">随笔</span>
+      <span class="tag" data-tag="__fav__">⭐ 收藏</span>
     </div>
   </header>
 
@@ -261,6 +283,21 @@
     <div class="card" id="archiveList"></div>
   </section>
 
+  <section id="recent">
+    <h2>最近阅读</h2>
+    <div class="card" id="recentList"></div>
+  </section>
+
+  <section id="ranking">
+    <h2>阅读排行</h2>
+    <div class="card" id="rankList"></div>
+  </section>
+
+  <section id="tagcloud">
+    <h2>标签</h2>
+    <div class="card tagcloud" id="tagCloud"></div>
+  </section>
+
   <section id="guestbook">
     <h2>留言板</h2>
     <div class="card">
@@ -287,6 +324,7 @@
     <h2>更新日志</h2>
     <div class="card">
       <ul class="changelog">
+        <li><strong>v3.0.0</strong>：首页渐变横幅改版、文章彩色封面、阅读排行 TOP5、标签云、文章收藏与收藏筛选、最近阅读、正文三档字号调节、文章阅读量统计、按 / 快速搜索。</li>
         <li><strong>v2.0.0</strong>：全新首页（问候语、今日一句、版本徽章）、顶部滚动公告条、三套主题配色（靛蓝 / 青绿 / 暖橙）、阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计。</li>
         <li><strong>v1.0.0</strong>：博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题。</li>
       </ul>
@@ -307,7 +345,12 @@
     <div id="readerBody"></div>
     <div class="reader-actions">
       <button id="likeBtn" onclick="toggleLike()">👍 点赞</button>
+      <button id="favBtn" onclick="toggleFav()">⭐ 收藏</button>
       <button onclick="copyPostLink()">🔗 复制文章链接</button>
+      <button onclick="changeFont(-1)" aria-label="字号减小">A-</button>
+      <button onclick="changeFont(0)" aria-label="默认字号">A</button>
+      <button onclick="changeFont(1)" aria-label="字号增大">A+</button>
+      <span class="views" id="readerViews"></span>
     </div>
     <div class="reader-nav" id="readerNav"></div>
   </div>
@@ -501,12 +544,14 @@
   var GUESTS = [];
   var USE_API = false;
   var currentTag = "全部";
+  var TAG_EMOJI = { "前端": "💻", "教程": "📘", "生活": "☕", "读书": "📚", "随笔": "✏️" };
 
   /* ===== 文章渲染 ===== */
   function renderPosts(){
     var keyword = document.getElementById("searchBox").value.trim().toLowerCase();
     var list = POSTS.filter(function(p){
-      var okTag = currentTag === "全部" || p.tag === currentTag;
+      var okTag = currentTag === "全部"
+        || (currentTag === "__fav__" ? isFav(p.id) : p.tag === currentTag);
       var okKey = !keyword || (p.title + p.summary + (p.body || []).join("")).toLowerCase().indexOf(keyword) > -1;
       return okTag && okKey;
     });
@@ -516,9 +561,11 @@
     } else {
       list.forEach(function(p){
         var idx = POSTS.indexOf(p);
+        var emoji = TAG_EMOJI[p.tag] || "📄";
         html += '<button class="card post" onclick="openReader(' + idx + ')">'
+          + '<div class="post-cover" data-tag="' + esc(p.tag) + '"><span>' + emoji + '</span></div>'
           + '<h3>' + esc(p.title) + '</h3>'
-          + '<div class="meta">' + esc(p.date) + ' · ' + esc(p.tag) + ' · 约 ' + readMinutes(p) + ' 分钟</div>'
+          + '<div class="meta">' + esc(p.date) + ' · ' + esc(p.tag) + ' · 约 ' + readMinutes(p) + ' 分钟 · 👁 ' + (VIEWS[p.id] || 0) + '</div>'
           + '<p>' + esc(p.summary) + '</p>'
           + '<span class="more">阅读全文 →</span></button>';
       });
@@ -571,6 +618,119 @@
     renderLike();
     toast(isLiked(p.id) ? "感谢点赞" : "已取消点赞");
   }
+
+  /* ===== 收藏 ===== */
+  function favKey(id){ return "blog-fav-" + id; }
+  function isFav(id){ return localStorage.getItem(favKey(id)) === "1"; }
+  function renderFav(){
+    var p = POSTS[currentIndex];
+    if(!p) return;
+    var btn = document.getElementById("favBtn");
+    btn.textContent = isFav(p.id) ? "⭐ 已收藏" : "⭐ 收藏";
+    btn.classList.toggle("liked", isFav(p.id));
+  }
+  function toggleFav(){
+    var p = POSTS[currentIndex];
+    if(!p) return;
+    localStorage.setItem(favKey(p.id), isFav(p.id) ? "0" : "1");
+    renderFav();
+    toast(isFav(p.id) ? "已收藏" : "已取消收藏");
+  }
+
+  /* ===== 字号 ===== */
+  var FONT_SIZES = [13, 15, 18, 21];
+  var fontLevel = 1;
+  function applyFont(){
+    document.getElementById("readerBody").style.setProperty("--reader-fs", FONT_SIZES[fontLevel] + "px");
+  }
+  function changeFont(d){
+    fontLevel = d === 0 ? 1 : Math.max(0, Math.min(FONT_SIZES.length - 1, fontLevel + d));
+    localStorage.setItem("blog-font", String(fontLevel));
+    applyFont();
+    toast("字号：" + FONT_SIZES[fontLevel] + "px");
+  }
+
+  /* ===== 阅读量 ===== */
+  var VIEWS = {};
+  function loadViews(){
+    fetch("/api/views").then(function(r){
+      if(!r.ok) throw new Error("bad");
+      return r.json();
+    }).then(function(d){
+      if(d && typeof d === "object"){ VIEWS = d; renderPosts(); renderRanking(); }
+    }).catch(function(){});
+  }
+  function recordView(id){
+    if(!USE_API) return;
+    fetch("/api/posts/" + encodeURIComponent(id) + "/view", { method: "POST" })
+      .then(function(r){ if(!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function(d){
+        if(d && typeof d.views === "number"){
+          VIEWS[id] = d.views;
+          var el = document.getElementById("readerViews");
+          if(el) el.textContent = "👁 " + d.views + " 次阅读";
+        }
+      }).catch(function(){});
+  }
+
+  /* ===== 最近阅读 ===== */
+  function getHistory(){
+    try { return JSON.parse(localStorage.getItem("blog-history") || "[]"); }
+    catch(e){ return []; }
+  }
+  function pushHistory(id){
+    var h = getHistory().filter(function(x){ return x !== id; });
+    h.unshift(id);
+    h = h.slice(0, 5);
+    localStorage.setItem("blog-history", JSON.stringify(h));
+  }
+  function renderRecent(){
+    var items = getHistory().map(function(id){
+      return POSTS.find(function(p){ return p.id === id; });
+    }).filter(Boolean);
+    var html = "";
+    if(!items.length){
+      html = '<div class="empty">还没有阅读记录～</div>';
+    } else {
+      items.forEach(function(p){
+        var idx = POSTS.indexOf(p);
+        html += '<div class="recent-item" onclick="openReader(' + idx + ')">'
+          + '<span>' + esc(p.title) + '</span><span>' + esc(p.date) + '</span></div>';
+      });
+    }
+    document.getElementById("recentList").innerHTML = html;
+  }
+
+  /* ===== 标签云 / 阅读排行 ===== */
+  function pickTag(tag){
+    currentTag = tag;
+    document.querySelectorAll("#tagBar .tag").forEach(function(el){
+      el.classList.toggle("active", el.getAttribute("data-tag") === tag);
+    });
+    renderPosts();
+    var posts = document.getElementById("posts");
+    if(posts && posts.scrollIntoView) posts.scrollIntoView({behavior:"smooth"});
+  }
+  function renderTagCloud(){
+    var counts = {};
+    POSTS.forEach(function(p){ counts[p.tag] = (counts[p.tag] || 0) + 1; });
+    var html = Object.keys(counts).map(function(t){
+      return '<button class="tag" onclick="pickTag(\'' + esc(t) + '\')">' + esc(t) + ' ' + counts[t] + '</button>';
+    }).join("");
+    document.getElementById("tagCloud").innerHTML = html || '<div class="empty">还没有标签</div>';
+  }
+  function renderRanking(){
+    var sorted = POSTS.slice().sort(function(a, b){
+      return (VIEWS[b.id] || 0) - (VIEWS[a.id] || 0);
+    }).slice(0, 5);
+    var html = sorted.map(function(p, i){
+      var idx = POSTS.indexOf(p);
+      return '<div class="recent-item" onclick="openReader(' + idx + ')">'
+        + '<span><span class="rank-num">' + (i + 1) + '</span>' + esc(p.title) + '</span>'
+        + '<span>👁 ' + (VIEWS[p.id] || 0) + '</span></div>';
+    }).join("");
+    document.getElementById("rankList").innerHTML = html || '<div class="empty">暂无数据</div>';
+  }
   function copyPostLink(){
     var p = POSTS[currentIndex];
     if(!p) return;
@@ -610,7 +770,13 @@
       return "<p>" + esc(line) + "</p>";
     }).join("");
     renderLike();
+    renderFav();
+    applyFont();
+    document.getElementById("readerViews").textContent = "👁 " + (VIEWS[p.id] || 0) + " 次阅读";
     renderReaderNav();
+    pushHistory(p.id);
+    renderRecent();
+    recordView(p.id);
     document.getElementById("overlay").classList.add("show");
     document.body.style.overflow = "hidden";
   }
@@ -620,6 +786,10 @@
   }
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape") closeReader();
+    if(e.key === "/" && document.activeElement && document.activeElement.tagName !== "INPUT"){
+      e.preventDefault();
+      document.getElementById("searchBox").focus();
+    }
   });
 
   /* ===== 标签筛选 ===== */
@@ -651,6 +821,9 @@
       renderPosts();
       renderArchive();
       renderStats();
+      renderRecent();
+      renderTagCloud();
+      renderRanking();
       openFromHash();
     }).catch(function(){
       POSTS = FALLBACK_POSTS.slice();
@@ -659,6 +832,9 @@
       renderPosts();
       renderArchive();
       renderStats();
+      renderRecent();
+      renderTagCloud();
+      renderRanking();
       openFromHash();
     });
   }
@@ -843,14 +1019,20 @@
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     applyTheme(saved || (prefersDark ? "dark" : "light"));
     applyAccent(localStorage.getItem("blog-accent") || "indigo");
+    var fl = parseInt(localStorage.getItem("blog-font"), 10);
+    if(!isNaN(fl)) fontLevel = Math.max(0, Math.min(FONT_SIZES.length - 1, fl));
     renderGreet();
     renderQuote();
     renderPosts();
     renderArchive();
     renderGuests();
     renderStats();
+    renderRecent();
+    renderTagCloud();
+    renderRanking();
     loadPosts();
     loadGuests();
+    loadViews();
   })();
 </script>
 </body>

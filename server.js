@@ -16,6 +16,7 @@ const DATA_DIR = path.join(ROOT, 'data');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const POSTS_FILE = path.join(DATA_DIR, 'posts.json');
 const GUEST_FILE = path.join(DATA_DIR, 'guestbook.json');
+const VIEWS_FILE = path.join(DATA_DIR, 'views.json');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || ''; // 留空则不校验写接口
@@ -108,6 +109,7 @@ function writeJson(file, data) {
 }
 if (!fs.existsSync(POSTS_FILE)) writeJson(POSTS_FILE, SEED_POSTS);
 if (!fs.existsSync(GUEST_FILE)) writeJson(GUEST_FILE, []);
+if (!fs.existsSync(VIEWS_FILE)) writeJson(VIEWS_FILE, {});
 
 /* ---------- 工具 ---------- */
 function sendJson(res, status, data, extra) {
@@ -190,7 +192,7 @@ async function handleApi(req, res, url) {
 
   // GET /api/health
   if (parts[1] === 'health' && method === 'GET') {
-    return sendJson(res, 200, { ok: true, time: nowText(), version: '2.0.0' });
+    return sendJson(res, 200, { ok: true, time: nowText(), version: '3.0.0' });
   }
 
   // /api/posts
@@ -227,6 +229,16 @@ async function handleApi(req, res, url) {
       return sendJson(res, 201, post);
     }
 
+    if (parts.length === 4 && parts[3] === 'view' && method === 'POST') {
+      const id = parts[2];
+      const exists = posts.some(function (p) { return p.id === id; });
+      if (!exists) return fail(res, 404, '文章不存在');
+      const views = readJson(VIEWS_FILE, {});
+      views[id] = (views[id] || 0) + 1;
+      writeJson(VIEWS_FILE, views);
+      return sendJson(res, 200, { id: id, views: views[id] });
+    }
+
     if (parts.length === 3) {
       const id = parts[2];
       const idx = posts.findIndex(function (p) { return p.id === id; });
@@ -239,6 +251,11 @@ async function handleApi(req, res, url) {
         return sendJson(res, 200, { ok: true, removed: removed.id });
       }
     }
+  }
+
+  // GET /api/views —— 全部文章浏览数
+  if (parts[1] === 'views' && parts.length === 2 && method === 'GET') {
+    return sendJson(res, 200, readJson(VIEWS_FILE, {}));
   }
 
   // /api/guestbook

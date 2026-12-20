@@ -4,3 +4,4 @@ node_modules/
 data/guestbook.json
 data/*.tmp
 .env
+data/views.json
