@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大肥鱼 · 个人博客</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#fff; --text:#1f2328; --muted:#6b7280;
+    --line:#e6e6e1; --accent:#4f46e5; --accent2:#0ea5e9;
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1115; --card:#171a21; --text:#e8eaf0; --muted:#9aa3b2;
+    --line:#252a34; --accent:#818cf8; --accent2:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;transition:background .3s,color .3s}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .nav-inner{max-width:720px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px;overflow-x:auto}
+  .nav-inner .logo{font-weight:700;margin-right:auto;white-space:nowrap}
+  .nav-inner a{text-decoration:none;font-size:14px;color:var(--muted);padding:6px 10px;border-radius:8px;white-space:nowrap}
+  .nav-inner a:hover{background:var(--card);color:var(--text)}
+  .theme-btn{border:1px solid var(--line);background:var(--card);color:var(--text);
+    border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+
+  header.hero{padding:46px 0 28px;text-align:center}
+  .avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:34px;font-weight:700;box-shadow:0 8px 24px rgba(79,70,229,.25)}
+  h1{font-size:28px;margin:0 0 6px}
+  .tagline{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .tag{font-size:12px;padding:4px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);cursor:pointer}
+  .tag.active{border-color:var(--accent);color:var(--accent)}
+
+  section{margin:36px 0}
+  h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:18px;border-radius:2px;
+    background:linear-gradient(var(--accent),var(--accent2))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+
+  .search-box{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);font-size:14px;outline:none;margin-bottom:12px}
+  .search-box:focus{border-color:var(--accent)}
+
+  .post{display:block;width:100%;text-align:left;text-decoration:none;margin-bottom:12px;cursor:pointer;
+    transition:transform .2s,box-shadow .2s}
+  .post:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+  .post h3{margin:0 0 6px;font-size:16px}
+  .post .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .post p{margin:0;font-size:14px;color:var(--muted)}
+  .post .more{display:inline-block;margin-top:8px;font-size:13px;color:var(--accent)}
+  .empty{color:var(--muted);font-size:14px;text-align:center;padding:20px 0}
+
+  .archive-year{font-weight:700;margin:16px 0 8px}
+  .archive-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;
+    border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer}
+  .archive-item:hover{color:var(--accent)}
+  .archive-item span:last-child{color:var(--muted);font-size:12px;white-space:nowrap}
+
+  .guest-form{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .guest-form input{flex:1;min-width:120px;padding:9px 12px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px;outline:none}
+  .guest-form input:focus{border-color:var(--accent)}
+  .btn{border:none;border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+  .msg{padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .msg .who{font-weight:600;font-size:13px}
+  .msg .time{color:var(--muted);font-size:12px;margin-left:6px}
+
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card)}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .proj h3{margin:0 0 6px;font-size:15px}
+  .proj p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+  .proj-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .proj-tags span{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .skills{display:flex;flex-direction:column;gap:10px}
+  .skill{font-size:13px}
+  .skill .bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+  .skill .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0 48px}
+
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20;
+    align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto}
+  .overlay.show{display:flex}
+  .reader{background:var(--card);border-radius:16px;max-width:680px;width:100%;
+    padding:24px;position:relative;margin:20px 0}
+  .reader h3{margin:0 0 6px;font-size:20px}
+  .reader .meta{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .reader p{font-size:15px;color:var(--text)}
+  .reader .close{position:absolute;top:12px;right:14px;border:none;background:transparent;
+    color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+
+  #topBtn{position:fixed;right:18px;bottom:24px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;
+    cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  #topBtn.show{display:block}
+
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#111;
+    color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;
+    transition:opacity .25s;pointer-events:none;z-index:30}
+  .toast.show{opacity:.9}
+
+  .status{font-size:12px;color:var(--muted);text-align:center;margin:-6px 0 10px}
+
+  @media (max-width:480px){
+    h1{font-size:24px}
+    .hero{padding-top:36px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="logo">大肥鱼</span>
+    <a href="#about">关于</a>
+    <a href="#projects">项目</a>
+    <a href="#posts">文章</a>
+    <a href="#archive">归档</a>
+    <a href="#guestbook">留言</a>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 夜间</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero" id="home">
+    <div class="avatar">大</div>
+    <h1>大肥鱼</h1>
+    <p class="tagline">前端开发者 · 摄影爱好者 · 偶尔写点东西</p>
+    <div class="tags" id="tagBar">
+      <span class="tag active" data-tag="全部">全部</span>
+      <span class="tag" data-tag="前端">前端</span>
+      <span class="tag" data-tag="教程">教程</span>
+      <span class="tag" data-tag="生活">生活</span>
+      <span class="tag" data-tag="读书">读书</span>
+      <span class="tag" data-tag="随笔">随笔</span>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>关于我</h2>
+    <div class="card">
+      <p style="margin:0 0 10px">你好，我是<strong>大肥鱼</strong>，一名在杭州工作的前端工程师。喜欢把复杂的东西做简单，也喜欢在周末带着相机到处走走。</p>
+      <p style="margin:0;color:var(--muted)">这个博客用来记录我的学习笔记、项目复盘和一些生活碎片。如果内容对你有帮助，欢迎留言交流。</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>项目</h2>
+    <div class="projects">
+      <div class="card proj">
+        <h3>个人博客系统</h3>
+        <p>零依赖 Node.js 后端 + 原生 HTML 前端，支持文章、归档和留言板。</p>
+        <div class="proj-tags"><span>Node.js</span><span>HTML</span><span>CSS</span></div>
+      </div>
+      <div class="card proj">
+        <h3>图片压缩小工具</h3>
+        <p>浏览器本地压缩图片，不上传服务器，支持批量导出。</p>
+        <div class="proj-tags"><span>Canvas</span><span>JavaScript</span></div>
+      </div>
+      <div class="card proj">
+        <h3>每日待办清单</h3>
+        <p>极简的待办工具，数据存在本地，打开就能用。</p>
+        <div class="proj-tags"><span>localStorage</span><span>PWA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>技能</h2>
+    <div class="card skills">
+      <div class="skill">HTML / CSS<div class="bar"><i style="width:92%"></i></div></div>
+      <div class="skill">JavaScript<div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill">Node.js<div class="bar"><i style="width:75%"></i></div></div>
+      <div class="skill">UI 设计<div class="bar"><i style="width:60%"></i></div></div>
+    </div>
+  </section>
+
+  <section id="posts">
+    <h2>文章</h2>
+    <input class="search-box" id="searchBox" placeholder="搜索文章标题或内容…" oninput="renderPosts()">
+    <div class="status" id="modeHint"></div>
+    <div id="postList"></div>
+  </section>
+
+  <section id="archive">
+    <h2>归档</h2>
+    <div class="card" id="archiveList"></div>
+  </section>
+
+  <section id="guestbook">
+    <h2>留言板</h2>
+    <div class="card">
+      <div class="guest-form">
+        <input id="guestName" placeholder="你的名字" maxlength="20">
+        <input id="guestText" placeholder="说点什么…" maxlength="200">
+        <button class="btn" onclick="addGuest()">发布</button>
+      </div>
+      <div id="guestList"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>找到我</h2>
+    <div class="links">
+      <a href="mailto:hello@example.com">✉️ 邮箱</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a href="#" onclick="copyEmail();return false">📋 复制邮箱</a>
+      <a href="#" onclick="sharePage();return false">🔗 分享本页</a>
+    </div>
+  </section>
+
+  <footer>© 2026 大肥鱼 · 用 ❤️ 和原生 HTML 搭建</footer>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeReader()">
+  <div class="reader" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeReader()" aria-label="关闭">×</button>
+    <h3 id="readerTitle"></h3>
+    <div class="meta" id="readerMeta"></div>
+    <div id="readerBody"></div>
+  </div>
+</div>
+
+<button id="topBtn" onclick="window.scrollTo({top:0})" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ===== 内置文章（后端连不上时的兜底） ===== */
+  var FALLBACK_POSTS = [
+    {
+      "id": "p1",
+      "title": "用原生 CSS 做一个好看的主题切换",
+      "date": "2026-12-18",
+      "tag": "前端",
+      "summary": "不引入任何库，只用 CSS 变量和一点点 JavaScript，就能实现平滑的明暗主题切换。",
+      "body": [
+        "很多人以为主题切换要用框架，其实原生 CSS 变量就能搞定。",
+        "第一步：把所有颜色定义成 :root 里的变量，比如背景色、文字色、边框色。",
+        "第二步：在 html 上挂一个 data-theme 属性，再写一份 html[data-theme=dark] 的变量覆盖。",
+        "第三步：切换时只改这一个属性，并把它存进 localStorage，刷新后就不会丢。",
+        "最后再加一句 prefers-color-scheme，首次访问就能跟随系统。整个过程不到五十行代码。"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "我用 Node 写了一个零依赖的博客后端",
+      "date": "2026-12-15",
+      "tag": "教程",
+      "summary": "不用 Express，不装任何包，只用 Node 自带的 http 模块搭出一个能用的博客后端。",
+      "body": [
+        "一开始我想装 Express，后来发现自己的需求很简单：读文章、发留言、返回静态页面。",
+        "Node 自带的 http、fs、path 三个模块完全够用，省掉了 node_modules 和依赖更新。",
+        "静态文件要注意路径穿越问题：把请求路径 normalize 之后，必须检查它还在 public 目录里。",
+        "数据直接用 JSON 文件存，写入时先写临时文件再 rename，避免写到一半断电把数据弄坏。",
+        "接口按 REST 风格来：GET 列表、GET 单个、POST 新增、DELETE 删除，状态码该 201 就 201，该 404 就 404。",
+        "整个后端不到 300 行，读起来清清楚楚，部署的时候复制一个文件夹就行。"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Git 常用命令速查：我每天都用到的 10 个",
+      "date": "2026-12-10",
+      "tag": "前端",
+      "summary": "从 status 到 rebase，整理一份自己每天都会敲的 Git 命令清单。",
+      "body": [
+        "git status：每天敲得最多的命令，没有之一，敲一下就知道现在在哪、改了啥。",
+        "git add -p：按块选择要提交的改动，避免把调试代码一起提交上去。",
+        "git commit -m：提交信息写清楚「做了什么、为什么」，三个月后的自己会感谢你。",
+        "git pull --rebase：拉代码时用 rebase，提交历史会是一条干净的直线。",
+        "git log --oneline --graph：看提交图，排查问题的时候非常直观。",
+        "git stash：临时切分支又不想提交半成品时的救星。",
+        "git diff / git diff --staged：提交前必看，防止改错文件。",
+        "git reset --soft HEAD~1：撤销上一次提交但保留改动，改提交信息很好用。",
+        "git revert：已经推到远端的提交别用 reset，用 revert 更安全。",
+        "git switch -c：新建并切换分支，比 checkout 语义更清楚。"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "我的 2026 年度书单",
+      "date": "2026-12-05",
+      "tag": "生活",
+      "summary": "今年读了 18 本书，挑出最推荐的 5 本，聊聊它们带给我的改变。",
+      "body": [
+        "今年给自己定的小目标是读完 15 本书，最后超额完成到了 18 本。",
+        "最推荐的五本：《置身事内》《人类简史》《写作这回事》《被讨厌的勇气》《原则》。",
+        "读书最大的收获不是记住多少知识，而是遇到问题时能多几个看问题的角度。",
+        "明年想试试每月写一篇读书笔记，逼自己输出。"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "为什么我开始每天写 300 字",
+      "date": "2026-11-28",
+      "tag": "随笔",
+      "summary": "写作不是天赋，是习惯。记录一下坚持每天写 300 字三个月之后的感受。",
+      "body": [
+        "三个月前我给自己定了个小规矩：每天写 300 字，写什么都行，但不能不写。",
+        "一开始很痛苦，坐在桌前半天憋不出一句话，后来发现是把标准定太高了。",
+        "把目标改成「写下来」而不是「写好」，压力一下就没了。",
+        "写的内容五花八门：今天吃了什么、工作上的一个小问题、看到的一句话。",
+        "坚持下来最大的变化是表达变顺了，写周报和发消息都更有条理。",
+        "如果你也想开始，建议从 100 字起步，写完就关掉，不要回头改。"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "从零搭一个个人博客：踩坑记录",
+      "date": "2026-11-20",
+      "tag": "教程",
+      "summary": "域名、托管、构建、部署，一步步记录我搭建这个博客时遇到的问题和解决办法。",
+      "body": [
+        "搭博客这件事我想了三年，今年终于动手了。",
+        "域名在注册商那里买，解析到托管平台，全程不到半小时。",
+        "踩得最久的坑是 HTTPS 证书没生效，等了十几分钟才自动签发。",
+        "另一个坑是手机端字体太小，后来加了 viewport 和响应式断点才解决。",
+        "建议：先跑起来，再慢慢优化，不要一开始就纠结框架。"
+      ]
+    },
+    {
+      "id": "p8",
+      "title": "用手机拍照，构图比设备重要",
+      "date": "2026-11-10",
+      "tag": "生活",
+      "summary": "没有相机也能拍出好照片，分享几个我常用的手机摄影小技巧。",
+      "body": [
+        "很多人觉得照片不好看是因为手机不够好，其实九成问题出在构图上。",
+        "第一个技巧：打开网格线，把主体放在三分线上，画面立刻舒服很多。",
+        "第二个技巧：找前景。哪怕是一根树枝、一扇窗框，也能让照片有层次。",
+        "第三个技巧：蹲下来拍，换个视角，平平无奇的地方也能拍出新鲜感。",
+        "第四个技巧：等光。早晨和傍晚的光最柔和，正午的大太阳尽量避开。",
+        "最后一条：多拍几张，拍完删掉九成，留下那一张就够了。"
+      ]
+    },
+    {
+      "id": "p9",
+      "title": "读《置身事内》的一些笔记",
+      "date": "2026-10-28",
+      "tag": "读书",
+      "summary": "一本讲中国地方政府与经济运转的书，读完对很多新闻有了新的理解。",
+      "body": [
+        "这本书最打动我的地方是，它不急着下判断，而是先把事情是怎么运转的讲清楚。",
+        "书里讲土地财政、招商引资、政府投资，很多以前看不懂的新闻一下就对上了。",
+        "印象最深的一句话：理解现状，才能谈改变。",
+        "作者在每一章末尾都给了延伸阅读，我顺着书单又找了两本，收获很大。",
+        "推荐给对经济、城市发展感兴趣的朋友，读起来不枯燥。"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "周末去了一趟西湖边",
+      "date": "2026-10-12",
+      "tag": "随笔",
+      "summary": "阴天的西湖也有它的好看，记录一些随手拍和心情。",
+      "body": [
+        "周六早上六点就出门了，西湖边只有晨练的老人和几只鸽子。",
+        "阴天没有阳光，但湖面像一块磨砂玻璃，远处山影淡淡的。",
+        "拍了几十张照片，最后满意的只有三张。",
+        "有时候慢下来走一走，比刷一天手机更解压。"
+      ]
+    },
+    {
+      "id": "p10",
+      "title": "CSS Grid 布局入门：从三栏布局说起",
+      "date": "2026-10-20",
+      "tag": "前端",
+      "summary": "用 Grid 重写经典三栏布局，顺便理清 grid-template-areas 的用法。",
+      "body": [
+        "以前写三栏布局要用 float 或者 flex 嵌套，用 Grid 只需要几行。",
+        "先给容器写 display:grid，再用 grid-template-columns 定好三栏的宽度。",
+        "grid-template-areas 是我最喜欢的功能：用文字画布局，一眼就能看懂。",
+        "配合 gap 控制间距，不用再给子元素写 margin。",
+        "响应式也简单：媒体查询里把 grid-template-areas 换成上下排列就行。",
+        "浏览器支持已经很好了，新项目可以放心用。"
+      ]
+    },
+    {
+      "id": "p11",
+      "title": "一个人做项目，怎么安排时间",
+      "date": "2026-09-18",
+      "tag": "随笔",
+      "summary": "没有老板催、没有同事催，一个人怎么把项目坚持做完？",
+      "body": [
+        "一个人做项目最大的敌人不是技术难度，是没人催。",
+        "我的办法是把大目标拆成每天 30 分钟能完成的小任务，写在便签上。",
+        "每天先做最难的那一件，做完就允许自己摸鱼。",
+        "周末不碰代码，反而周一回来更有想法。",
+        "还有一个心得：公开进度。把进度发出来，有人看着就不容易烂尾。"
+      ]
+    },
+    {
+      "id": "p12",
+      "title": "给博客加留言板：从设计到上线",
+      "date": "2026-09-02",
+      "tag": "教程",
+      "summary": "一个看起来简单的小功能，实际做起来要考虑哪些问题？",
+      "body": [
+        "留言板需求很简单：输入名字和内容，点发布，显示在下面。",
+        "后端用 POST /api/guestbook 接收，校验非空和长度，存进 JSON 文件。",
+        "前端先乐观显示还是等后端返回？我选了等返回，简单可靠。",
+        "还要防 XSS：所有留言内容在渲染前都要转义，不能直接拼 innerHTML。",
+        "留言板暂时没做分页，等留言多了再加。",
+        "小功能也要考虑失败的情况：网络断了要给用户提示，不能静默失败。"
+      ]
+    }
+  ];
+
+  var POSTS = FALLBACK_POSTS.slice();
+  var GUESTS = [];
+  var USE_API = false;
+  var currentTag = "全部";
+
+  /* ===== 文章渲染 ===== */
+  function renderPosts(){
+    var keyword = document.getElementById("searchBox").value.trim().toLowerCase();
+    var list = POSTS.filter(function(p){
+      var okTag = currentTag === "全部" || p.tag === currentTag;
+      var okKey = !keyword || (p.title + p.summary + (p.body || []).join("")).toLowerCase().indexOf(keyword) > -1;
+      return okTag && okKey;
+    });
+    var html = "";
+    if(!list.length){
+      html = '<div class="empty">没有找到相关文章，换个关键词试试～</div>';
+    } else {
+      list.forEach(function(p){
+        var idx = POSTS.indexOf(p);
+        html += '<button class="card post" onclick="openReader(' + idx + ')">'
+          + '<h3>' + esc(p.title) + '</h3>'
+          + '<div class="meta">' + esc(p.date) + ' · ' + esc(p.tag) + '</div>'
+          + '<p>' + esc(p.summary) + '</p>'
+          + '<span class="more">阅读全文 →</span></button>';
+      });
+    }
+    document.getElementById("postList").innerHTML = html;
+  }
+
+  /* ===== 归档 ===== */
+  function renderArchive(){
+    var groups = {};
+    POSTS.forEach(function(p, i){
+      var y = String(p.date || "").slice(0,4);
+      (groups[y] = groups[y] || []).push({p:p, i:i});
+    });
+    var years = Object.keys(groups).sort().reverse();
+    var html = "";
+    years.forEach(function(y){
+      html += '<div class="archive-year">' + y + ' 年（' + groups[y].length + ' 篇）</div>';
+      groups[y].forEach(function(item){
+        html += '<div class="archive-item" onclick="openReader(' + item.i + ')">'
+          + '<span>' + esc(item.p.title) + '</span><span>' + esc(String(item.p.date).slice(5)) + '</span></div>';
+      });
+    });
+    document.getElementById("archiveList").innerHTML = html || '<div class="empty">还没有文章</div>';
+  }
+
+  /* ===== 阅读弹层 ===== */
+  function openReader(i){
+    var p = POSTS[i];
+    if(!p) return;
+    document.getElementById("readerTitle").textContent = p.title;
+    document.getElementById("readerMeta").textContent = p.date + " · " + p.tag;
+    document.getElementById("readerBody").innerHTML = (p.body || []).map(function(line){
+      return "<p>" + esc(line) + "</p>";
+    }).join("");
+    document.getElementById("overlay").classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  function closeReader(){
+    document.getElementById("overlay").classList.remove("show");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeReader();
+  });
+
+  /* ===== 标签筛选 ===== */
+  document.getElementById("tagBar").addEventListener("click", function(e){
+    var t = e.target.closest(".tag");
+    if(!t) return;
+    currentTag = t.getAttribute("data-tag");
+    document.querySelectorAll("#tagBar .tag").forEach(function(el){
+      el.classList.toggle("active", el === t);
+    });
+    renderPosts();
+  });
+
+  /* ===== 后端数据 ===== */
+  function setModeHint(online){
+    document.getElementById("modeHint").textContent = online
+      ? "已连接后端 · 文章和留言实时同步"
+      : "离线模式 · 数据只保存在本机浏览器";
+  }
+  function loadPosts(){
+    fetch("/api/posts").then(function(r){
+      if(!r.ok) throw new Error("bad");
+      return r.json();
+    }).then(function(data){
+      if(!Array.isArray(data)) throw new Error("bad");
+      POSTS = data;
+      USE_API = true;
+      setModeHint(true);
+      renderPosts();
+      renderArchive();
+    }).catch(function(){
+      POSTS = FALLBACK_POSTS.slice();
+      USE_API = false;
+      setModeHint(false);
+      renderPosts();
+      renderArchive();
+    });
+  }
+
+  /* ===== 留言板 ===== */
+  function localGuests(){
+    try { return JSON.parse(localStorage.getItem("blog-guests") || "[]"); }
+    catch(e){ return []; }
+  }
+  function renderGuests(){
+    var html = "";
+    if(!GUESTS.length){
+      html = '<div class="empty">还没有留言，来抢个沙发吧～</div>';
+    } else {
+      GUESTS.forEach(function(g){
+        html += '<div class="msg"><span class="who">' + esc(g.name) + '</span>'
+          + '<span class="time">' + esc(g.time) + '</span><div>' + esc(g.text) + '</div></div>';
+      });
+    }
+    document.getElementById("guestList").innerHTML = html;
+  }
+  function loadGuests(){
+    fetch("/api/guestbook").then(function(r){
+      if(!r.ok) throw new Error("bad");
+      return r.json();
+    }).then(function(data){
+      if(!Array.isArray(data)) throw new Error("bad");
+      GUESTS = data;
+      renderGuests();
+    }).catch(function(){
+      GUESTS = localGuests();
+      renderGuests();
+    });
+  }
+  function addGuest(){
+    var nameEl = document.getElementById("guestName");
+    var textEl = document.getElementById("guestText");
+    var name = nameEl.value.trim();
+    var text = textEl.value.trim();
+    if(!text){ toast("先写点内容再发布吧"); textEl.focus(); return; }
+    if(!name) name = "匿名访客";
+
+    if(USE_API){
+      fetch("/api/guestbook", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({name:name, text:text})
+      }).then(function(r){
+        if(!r.ok) return r.json().then(function(d){ throw new Error(d.error || "发布失败"); });
+        return r.json();
+      }).then(function(g){
+        GUESTS.unshift(g);
+        textEl.value = "";
+        renderGuests();
+        toast("留言发布成功");
+      }).catch(function(err){
+        toast(err.message || "发布失败，请稍后再试");
+      });
+    } else {
+      var list = localGuests();
+      var now = new Date();
+      var p = function(n){ return n < 10 ? "0" + n : "" + n; };
+      var time = now.getFullYear() + "-" + p(now.getMonth()+1) + "-" + p(now.getDate())
+        + " " + p(now.getHours()) + ":" + p(now.getMinutes());
+      var item = {id: Date.now() + "", name:name, text:text, time:time};
+      list.unshift(item);
+      localStorage.setItem("blog-guests", JSON.stringify(list));
+      GUESTS = list;
+      textEl.value = "";
+      renderGuests();
+      toast("留言发布成功（仅本机）");
+    }
+  }
+
+  /* ===== 主题 ===== */
+  function applyTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    localStorage.setItem("blog-theme", t);
+    document.getElementById("themeBtn").textContent = t === "dark" ? "☀️ 日间" : "🌙 夜间";
+  }
+  function toggleTheme(){
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(cur);
+  }
+
+  /* ===== 小工具 ===== */
+  function copyEmail(){
+    var email = "hello@example.com";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(function(){ toast("邮箱已复制：" + email); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = email; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast("邮箱已复制：" + email); }
+      catch(e){ toast("复制失败，邮箱是：" + email); }
+      document.body.removeChild(ta);
+    }
+  }
+  function sharePage(){
+    if(navigator.share){
+      navigator.share({title:document.title, url:location.href}).catch(function(){});
+    } else {
+      toast("当前浏览器不支持分享，复制地址栏链接即可");
+    }
+  }
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove("show"); }, 2000);
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ===== 回到顶部 ===== */
+  window.addEventListener("scroll", function(){
+    document.getElementById("topBtn").classList.toggle("show", window.scrollY > 300);
+  });
+
+  /* ===== 初始化 ===== */
+  (function(){
+    var saved = localStorage.getItem("blog-theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(saved || (prefersDark ? "dark" : "light"));
+    renderPosts();
+    renderArchive();
+    renderGuests();
+    loadPosts();
+    loadGuests();
+  })();
+</script>
+</body>
+</html>
