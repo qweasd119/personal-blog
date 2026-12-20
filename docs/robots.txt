@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qweasd119.github.io/personal-blog/sitemap.xml
