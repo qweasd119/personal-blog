@@ -2,6 +2,16 @@
 
 一个零依赖的个人博客项目：原生 HTML 前端 + Node.js 后端，支持文章阅读、搜索、标签筛选、归档、留言板和明暗主题切换。
 
+## 下载
+
+📦 **[⬇️ 直接下载 personal-blog.zip](https://github.com/qweasd119/personal-blog/releases/download/v1.0.0/personal-blog.zip)**（约 23 KB，解压后运行 `node server.js`）
+
+或者克隆仓库：
+
+```bash
+git clone https://github.com/qweasd119/personal-blog.git
+```
+
 零依赖 Node.js 服务（Node 18+），负责提供博客页面、文章数据和留言板。
 
 ## 特性
