@@ -13,6 +13,10 @@
     --bg:#0f1115; --card:#171a21; --text:#e8eaf0; --muted:#9aa3b2;
     --line:#252a34; --accent:#818cf8; --accent2:#38bdf8;
   }
+  html[data-accent="teal"]{--accent:#0d9488;--accent2:#22c55e}
+  html[data-accent="orange"]{--accent:#ea580c;--accent2:#f59e0b}
+  html[data-theme="dark"][data-accent="teal"]{--accent:#2dd4bf;--accent2:#4ade80}
+  html[data-theme="dark"][data-accent="orange"]{--accent:#fb923c;--accent2:#fbbf24}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);
@@ -29,6 +33,18 @@
   .nav-inner a:hover{background:var(--card);color:var(--text)}
   .theme-btn{border:1px solid var(--line);background:var(--card);color:var(--text);
     border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .accent-dots{display:flex;gap:5px;align-items:center;margin-right:4px}
+  .accent-dots button{width:18px;height:18px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+  .accent-dots button[data-accent="indigo"]{background:linear-gradient(135deg,#4f46e5,#0ea5e9)}
+  .accent-dots button[data-accent="teal"]{background:linear-gradient(135deg,#0d9488,#22c55e)}
+  .accent-dots button[data-accent="orange"]{background:linear-gradient(135deg,#ea580c,#f59e0b)}
+  .accent-dots button.active{border-color:var(--text)}
+
+  .announce{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:12px;
+    padding:4px 0;overflow:hidden;white-space:nowrap}
+  .announce-track{display:inline-block;white-space:nowrap;padding-left:100%;
+    animation:ann-scroll 22s linear infinite}
+  @keyframes ann-scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
   header.hero{padding:46px 0 28px;text-align:center}
   .avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;
@@ -37,6 +53,11 @@
     color:#fff;font-size:34px;font-weight:700;box-shadow:0 8px 24px rgba(79,70,229,.25)}
   h1{font-size:28px;margin:0 0 6px}
   .tagline{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .greet{margin:0 0 4px;font-size:13px;color:var(--accent);font-weight:600}
+  .ver-badge{font-size:11px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:4px}
+  .daily-quote{margin:14px auto 0;max-width:520px;font-size:13px;color:var(--muted);
+    border-left:3px solid var(--accent);padding:4px 10px;text-align:left;background:var(--card);border-radius:0 8px 8px 0}
   .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   .tag{font-size:12px;padding:4px 12px;border-radius:999px;
     background:var(--card);border:1px solid var(--line);color:var(--muted);cursor:pointer}
@@ -148,6 +169,10 @@
 
 <div class="progress" id="progressBar"></div>
 
+<div class="announce" aria-hidden="true">
+  <div class="announce-track">🎉 博客 v2.0.0 已发布：阅读进度条 · 文章点赞 · 随机读一篇 · 三套主题配色 · 欢迎留言交流！</div>
+</div>
+
 <nav>
   <div class="nav-inner">
     <span class="logo">大肥鱼</span>
@@ -156,6 +181,11 @@
     <a href="#posts">文章</a>
     <a href="#archive">归档</a>
     <a href="#guestbook">留言</a>
+    <span class="accent-dots" id="accentDots">
+      <button data-accent="indigo" title="靛蓝" aria-label="靛蓝配色" onclick="applyAccent('indigo')"></button>
+      <button data-accent="teal" title="青绿" aria-label="青绿配色" onclick="applyAccent('teal')"></button>
+      <button data-accent="orange" title="暖橙" aria-label="暖橙配色" onclick="applyAccent('orange')"></button>
+    </span>
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 夜间</button>
   </div>
 </nav>
@@ -163,8 +193,10 @@
 <div class="wrap">
   <header class="hero" id="home">
     <div class="avatar">大</div>
-    <h1>大肥鱼</h1>
+    <h1>大肥鱼 <span class="ver-badge">v2.0.0</span></h1>
+    <p class="greet" id="greet"></p>
     <p class="tagline">前端开发者 · 摄影爱好者 · 偶尔写点东西</p>
+    <div class="daily-quote" id="dailyQuote"></div>
     <div class="tags" id="tagBar">
       <span class="tag active" data-tag="全部">全部</span>
       <span class="tag" data-tag="前端">前端</span>
@@ -255,7 +287,7 @@
     <h2>更新日志</h2>
     <div class="card">
       <ul class="changelog">
-        <li><strong>v2.0.0</strong>：新增顶部阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计。</li>
+        <li><strong>v2.0.0</strong>：全新首页（问候语、今日一句、版本徽章）、顶部滚动公告条、三套主题配色（靛蓝 / 青绿 / 暖橙）、阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计。</li>
         <li><strong>v1.0.0</strong>：博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题。</li>
       </ul>
     </div>
@@ -712,6 +744,39 @@
     applyTheme(cur);
   }
 
+  /* ===== 主题配色 ===== */
+  function applyAccent(a){
+    document.documentElement.setAttribute("data-accent", a);
+    localStorage.setItem("blog-accent", a);
+    document.querySelectorAll("#accentDots button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-accent") === a);
+    });
+  }
+
+  /* ===== 问候语 / 今日一句 ===== */
+  function renderGreet(){
+    var d = new Date();
+    var h = d.getHours();
+    var hello = h < 6 ? "夜深了" : h < 11 ? "早上好" : h < 13 ? "中午好" : h < 18 ? "下午好" : "晚上好";
+    document.getElementById("greet").textContent =
+      hello + "，今天是 " + d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+  }
+  var QUOTES = [
+    "慢慢来，比较快。",
+    "把今天过好，就是最好的计划。",
+    "写下来，比想清楚更容易开始。",
+    "少即是多，简单最难。",
+    "读一本好书，胜过刷一天手机。",
+    "先跑起来，再慢慢优化。",
+    "生活不是等待暴风雨过去，而是学会在雨中跳舞。",
+    "所有的坚持，最后都会变成光。"
+  ];
+  function renderQuote(){
+    var d = new Date();
+    var day = Math.floor(d.getTime() / 86400000);
+    document.getElementById("dailyQuote").textContent = "今日一句：" + QUOTES[day % QUOTES.length];
+  }
+
   /* ===== 小工具 ===== */
   function copyEmail(){
     var email = "hello@example.com";
@@ -777,6 +842,9 @@
     var saved = localStorage.getItem("blog-theme");
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     applyTheme(saved || (prefersDark ? "dark" : "light"));
+    applyAccent(localStorage.getItem("blog-accent") || "indigo");
+    renderGreet();
+    renderQuote();
     renderPosts();
     renderArchive();
     renderGuests();
