@@ -205,7 +205,7 @@
 <div class="progress" id="progressBar"></div>
 
 <div class="announce" aria-hidden="true">
-  <div class="announce-track">🎉 博客 v4.0.0 全新改版：多语言切换（20 种语言）· 全新界面 · 文章网格 · 阅读进度条 · 文章收藏 · 阅读排行 · 标签云</div>
+  <div class="announce-track" id="announceText">🎉 博客 v4.0.0 全新改版：多语言切换（20 种语言）· 全新界面 · 文章网格 · 阅读进度条 · 文章收藏 · 阅读排行 · 标签云</div>
 </div>
 
 <nav>
@@ -248,8 +248,8 @@
   <section id="about">
     <h2 data-i18n="about_me">关于我</h2>
     <div class="card">
-      <p style="margin:0 0 10px">你好，我是<strong>大肥鱼</strong>，一名在杭州工作的前端工程师。喜欢把复杂的东西做简单，也喜欢在周末带着相机到处走走。</p>
-      <p style="margin:0;color:var(--muted)">这个博客用来记录我的学习笔记、项目复盘和一些生活碎片。如果内容对你有帮助，欢迎留言交流。</p>
+      <p id="aboutP1" style="margin:0 0 10px">你好，我是<strong>大肥鱼</strong>，一名在杭州工作的前端工程师。喜欢把复杂的东西做简单，也喜欢在周末带着相机到处走走。</p>
+      <p id="aboutP2" style="margin:0;color:var(--muted)">这个博客用来记录我的学习笔记、项目复盘和一些生活碎片。如果内容对你有帮助，欢迎留言交流。</p>
     </div>
   </section>
 
@@ -257,18 +257,18 @@
     <h2 data-i18n="projects">项目</h2>
     <div class="projects">
       <div class="card proj">
-        <h3>个人博客系统</h3>
-        <p>零依赖 Node.js 后端 + 原生 HTML 前端，支持文章、归档和留言板。</p>
+        <h3 id="projT1">个人博客系统</h3>
+        <p id="projD1">零依赖 Node.js 后端 + 原生 HTML 前端，支持文章、归档和留言板。</p>
         <div class="proj-tags"><span>Node.js</span><span>HTML</span><span>CSS</span></div>
       </div>
       <div class="card proj">
-        <h3>图片压缩小工具</h3>
-        <p>浏览器本地压缩图片，不上传服务器，支持批量导出。</p>
+        <h3 id="projT2">图片压缩小工具</h3>
+        <p id="projD2">浏览器本地压缩图片，不上传服务器，支持批量导出。</p>
         <div class="proj-tags"><span>Canvas</span><span>JavaScript</span></div>
       </div>
       <div class="card proj">
-        <h3>每日待办清单</h3>
-        <p>极简的待办工具，数据存在本地，打开就能用。</p>
+        <h3 id="projT3">每日待办清单</h3>
+        <p id="projD3">极简的待办工具，数据存在本地，打开就能用。</p>
         <div class="proj-tags"><span>localStorage</span><span>PWA</span></div>
       </div>
     </div>
@@ -277,10 +277,10 @@
   <section id="skills">
     <h2 data-i18n="skills">技能</h2>
     <div class="card skills">
-      <div class="skill">HTML / CSS<div class="bar"><i style="width:92%"></i></div></div>
-      <div class="skill">JavaScript<div class="bar"><i style="width:85%"></i></div></div>
-      <div class="skill">Node.js<div class="bar"><i style="width:75%"></i></div></div>
-      <div class="skill">UI 设计<div class="bar"><i style="width:60%"></i></div></div>
+      <div class="skill"><span id="skill1">HTML / CSS</span><div class="bar"><i style="width:92%"></i></div></div>
+      <div class="skill"><span id="skill2">JavaScript</span><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill"><span id="skill3">Node.js</span><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="skill"><span id="skill4">UI 设计</span><div class="bar"><i style="width:60%"></i></div></div>
     </div>
   </section>
 
@@ -329,10 +329,10 @@
   <section>
     <h2 data-i18n="contact">找到我</h2>
     <div class="links">
-      <a href="mailto:hello@example.com">✉️ 邮箱</a>
-      <a href="https://github.com/" target="_blank" rel="noopener">🐙 GitHub</a>
-      <a href="#" onclick="copyEmail();return false">📋 复制邮箱</a>
-      <a href="#" onclick="sharePage();return false">🔗 分享本页</a>
+      <a href="mailto:hello@example.com" id="ct1">✉️ 邮箱</a>
+      <a href="https://github.com/" target="_blank" rel="noopener" id="ct2">🐙 GitHub</a>
+      <a href="#" onclick="copyEmail();return false" id="ct3">📋 复制邮箱</a>
+      <a href="#" onclick="sharePage();return false" id="ct4">🔗 分享本页</a>
     </div>
   </section>
 
@@ -340,10 +340,10 @@
     <h2 data-i18n="changelog">更新日志</h2>
     <div class="card">
       <ul class="changelog">
-        <li><strong>v4.0.0</strong>：多语言切换（20 种语言，支持 RTL）、界面重构（新导航、卡片网格、渐变首页）、首页统计标签。</li>
-        <li><strong>v3.0.0</strong>：首页渐变横幅改版、文章彩色封面、阅读排行 TOP5、标签云、文章收藏与收藏筛选、最近阅读、正文三档字号调节、文章阅读量统计、按 / 快速搜索。</li>
-        <li><strong>v2.0.0</strong>：全新首页（问候语、今日一句、版本徽章）、顶部滚动公告条、三套主题配色（靛蓝 / 青绿 / 暖橙）、阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计。</li>
-        <li><strong>v1.0.0</strong>：博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题。</li>
+        <li><strong>v4.0.0</strong>：<span id="cl1">多语言切换（20 种语言，支持 RTL）、界面重构（新导航、卡片网格、渐变首页）、首页统计标签。</span></li>
+        <li><strong>v3.0.0</strong>：<span id="cl2">首页渐变横幅改版、文章彩色封面、阅读排行 TOP5、标签云、文章收藏与收藏筛选、最近阅读、正文三档字号调节、文章阅读量统计、按 / 快速搜索。</span></li>
+        <li><strong>v2.0.0</strong>：<span id="cl3">全新首页（问候语、今日一句、版本徽章）、顶部滚动公告条、三套主题配色（靛蓝 / 青绿 / 暖橙）、阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计。</span></li>
+        <li><strong>v1.0.0</strong>：<span id="cl4">博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题。</span></li>
       </ul>
     </div>
   </section>
@@ -377,6 +377,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="i18n.js"></script>
+<script src="i18n-content.js"></script>
 <script>
   /* ===== 内置文章（后端连不上时的兜底） ===== */
   var FALLBACK_POSTS = [
@@ -570,6 +571,36 @@
     var dict = (window.I18N && I18N[curLang]) || (window.I18N && I18N["en"]) || {};
     return dict[key] || (window.I18N && I18N["zh-CN"] && I18N["zh-CN"][key]) || key;
   }
+  function CT(){
+    if(!window.I18N_CONTENT) return null;
+    return I18N_CONTENT[curLang] || I18N_CONTENT["zh-CN"];
+  }
+  function fmtTpl(s, vars){
+    return String(s == null ? "" : s).replace(/\{(\w+)\}/g, function(mm, k){
+      return vars && vars[k] != null ? vars[k] : mm;
+    });
+  }
+  function m(key, vars){
+    var c = CT();
+    var s = (c && c.misc && c.misc[key]) || "";
+    return vars ? fmtTpl(s, vars) : s;
+  }
+  function locPost(p){
+    var c = CT();
+    if(c && c.posts && c.posts[p.id]) return c.posts[p.id];
+    return p;
+  }
+  function locTag(tag){
+    var c = CT();
+    var base = ["前端", "教程", "生活", "读书", "随笔"];
+    var i = base.indexOf(tag);
+    if(c && c.tags && i > -1) return c.tags[i];
+    return tag;
+  }
+  function setText(id, text){
+    var el = document.getElementById(id);
+    if(el) el.textContent = text;
+  }
   function fillLangSelect(){
     var sel = document.getElementById("langSel");
     if(!sel || !window.I18N_LANGS) return;
@@ -592,8 +623,28 @@
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
       el.placeholder = t(el.getAttribute("data-i18n-ph"));
     });
+    var c = CT();
+    if(c){
+      setText("aboutP1", c.about[0]);
+      setText("aboutP2", c.about[1]);
+      c.projects.forEach(function(x, i){
+        setText("projT" + (i + 1), x[0]);
+        setText("projD" + (i + 1), x[1]);
+      });
+      c.skills.forEach(function(x, i){ setText("skill" + (i + 1), x); });
+      c.changelog.forEach(function(x, i){ setText("cl" + (i + 1), x); });
+      setText("announceText", c.misc.announce);
+      setText("ct1", c.misc.contact_email);
+      setText("ct3", c.misc.contact_copy_email);
+      setText("ct4", c.misc.contact_share);
+      document.querySelectorAll("#tagBar .tag").forEach(function(el){
+        var dt = el.getAttribute("data-tag");
+        if(dt && dt !== "全部" && dt !== "__fav__") el.textContent = locTag(dt);
+      });
+    }
     var mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     document.getElementById("themeBtn").textContent = mode === "dark" ? t("light") : t("dark");
+    renderGreet(); renderQuote(); renderStats();
     renderPosts(); renderArchive(); renderRecent(); renderRanking(); renderTagCloud(); renderGuests();
     if(currentIndex > -1 && document.getElementById("overlay").classList.contains("show")){
       renderLike(); renderFav(); renderReaderNav();
@@ -606,21 +657,24 @@
     var list = POSTS.filter(function(p){
       var okTag = currentTag === "全部"
         || (currentTag === "__fav__" ? isFav(p.id) : p.tag === currentTag);
-      var okKey = !keyword || (p.title + p.summary + (p.body || []).join("")).toLowerCase().indexOf(keyword) > -1;
+      var lp = locPost(p);
+      var hay = (p.title + p.summary + (p.body || []).join("") + " " + (lp.title || "") + " " + (lp.summary || "") + " " + (lp.body || []).join(" ")).toLowerCase();
+      var okKey = !keyword || hay.indexOf(keyword) > -1;
       return okTag && okKey;
     });
     var html = "";
     if(!list.length){
-      html = '<div class="empty">没有找到相关文章，换个关键词试试～</div>';
+      html = '<div class="empty">' + esc(m("empty_search")) + '</div>';
     } else {
       list.forEach(function(p){
         var idx = POSTS.indexOf(p);
+        var lp = locPost(p);
         var emoji = TAG_EMOJI[p.tag] || "📄";
         html += '<button class="card post" onclick="openReader(' + idx + ')">'
           + '<div class="post-cover" data-tag="' + esc(p.tag) + '"><span>' + emoji + '</span></div>'
-          + '<h3>' + esc(p.title) + '</h3>'
-          + '<div class="meta">' + esc(p.date) + ' · ' + esc(p.tag) + ' · 约 ' + readMinutes(p) + ' 分钟 · 👁 ' + (VIEWS[p.id] || 0) + '</div>'
-          + '<p>' + esc(p.summary) + '</p>'
+          + '<h3>' + esc(lp.title) + '</h3>'
+          + '<div class="meta">' + esc(p.date) + ' · ' + esc(locTag(p.tag)) + ' · ' + esc(m("readtime_tpl", {n: readMinutes(p)})) + ' · ' + esc(m("views_tpl", {n: VIEWS[p.id] || 0})) + '</div>'
+          + '<p>' + esc(lp.summary) + '</p>'
           + '<span class="more">' + esc(t("read_more")) + '</span></button>';
       });
     }
@@ -637,10 +691,10 @@
     var years = Object.keys(groups).sort().reverse();
     var html = "";
     years.forEach(function(y){
-      html += '<div class="archive-year">' + y + ' 年（' + groups[y].length + ' 篇）</div>';
+      html += '<div class="archive-year">' + esc(m("year_tpl", {y: y, n: groups[y].length})) + '</div>';
       groups[y].forEach(function(item){
         html += '<div class="archive-item" onclick="openReader(' + item.i + ')">'
-          + '<span>' + esc(item.p.title) + '</span><span>' + esc(String(item.p.date).slice(5)) + '</span></div>';
+          + '<span>' + esc(locPost(item.p).title) + '</span><span>' + esc(String(item.p.date).slice(5)) + '</span></div>';
       });
     });
     document.getElementById("archiveList").innerHTML = html || '<div class="empty">还没有文章</div>';
@@ -670,7 +724,7 @@
     if(!p) return;
     localStorage.setItem(likeKey(p.id), isLiked(p.id) ? "0" : "1");
     renderLike();
-    toast(isLiked(p.id) ? "感谢点赞" : "已取消点赞");
+    toast(isLiked(p.id) ? m("toast_like") : m("toast_unlike"));
   }
 
   /* ===== 收藏 ===== */
@@ -688,7 +742,7 @@
     if(!p) return;
     localStorage.setItem(favKey(p.id), isFav(p.id) ? "0" : "1");
     renderFav();
-    toast(isFav(p.id) ? "已收藏" : "已取消收藏");
+    toast(isFav(p.id) ? m("toast_fav") : m("toast_unfav"));
   }
 
   /* ===== 字号 ===== */
@@ -701,7 +755,7 @@
     fontLevel = d === 0 ? 1 : Math.max(0, Math.min(FONT_SIZES.length - 1, fontLevel + d));
     localStorage.setItem("blog-font", String(fontLevel));
     applyFont();
-    toast("字号：" + FONT_SIZES[fontLevel] + "px");
+    toast(m("toast_font", {n: FONT_SIZES[fontLevel]}));
   }
 
   /* ===== 阅读量 ===== */
@@ -744,12 +798,12 @@
     }).filter(Boolean);
     var html = "";
     if(!items.length){
-      html = '<div class="empty">还没有阅读记录～</div>';
+      html = '<div class="empty">' + esc(m("empty_recent")) + '</div>';
     } else {
       items.forEach(function(p){
         var idx = POSTS.indexOf(p);
         html += '<div class="recent-item" onclick="openReader(' + idx + ')">'
-          + '<span>' + esc(p.title) + '</span><span>' + esc(p.date) + '</span></div>';
+          + '<span>' + esc(locPost(p).title) + '</span><span>' + esc(p.date) + '</span></div>';
       });
     }
     document.getElementById("recentList").innerHTML = html;
@@ -769,9 +823,9 @@
     var counts = {};
     POSTS.forEach(function(p){ counts[p.tag] = (counts[p.tag] || 0) + 1; });
     var html = Object.keys(counts).map(function(t){
-      return '<button class="tag" onclick="pickTag(\'' + esc(t) + '\')">' + esc(t) + ' ' + counts[t] + '</button>';
+      return '<button class="tag" onclick="pickTag(\'' + esc(t) + '\')">' + esc(locTag(t)) + ' ' + counts[t] + '</button>';
     }).join("");
-    document.getElementById("tagCloud").innerHTML = html || '<div class="empty">还没有标签</div>';
+    document.getElementById("tagCloud").innerHTML = html || '<div class="empty">' + esc(m("empty_tags")) + '</div>';
   }
   function renderRanking(){
     var sorted = POSTS.slice().sort(function(a, b){
@@ -780,19 +834,19 @@
     var html = sorted.map(function(p, i){
       var idx = POSTS.indexOf(p);
       return '<div class="recent-item" onclick="openReader(' + idx + ')">'
-        + '<span><span class="rank-num">' + (i + 1) + '</span>' + esc(p.title) + '</span>'
-        + '<span>👁 ' + (VIEWS[p.id] || 0) + '</span></div>';
+        + '<span><span class="rank-num">' + (i + 1) + '</span>' + esc(locPost(p).title) + '</span>'
+        + '<span>' + esc(m("views_tpl", {n: VIEWS[p.id] || 0})) + '</span></div>';
     }).join("");
-    document.getElementById("rankList").innerHTML = html || '<div class="empty">暂无数据</div>';
+    document.getElementById("rankList").innerHTML = html || '<div class="empty">' + esc(m("empty_rank")) + '</div>';
   }
   function copyPostLink(){
     var p = POSTS[currentIndex];
     if(!p) return;
     var url = location.href.split("#")[0] + "#post-" + p.id;
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(function(){ toast("文章链接已复制"); });
+      navigator.clipboard.writeText(url).then(function(){ toast(m("toast_link")); });
     } else {
-      toast("文章链接：" + url);
+      toast(url);
     }
   }
   function randomPost(){
@@ -805,10 +859,10 @@
     var prev = POSTS[currentIndex - 1];
     var next = POSTS[currentIndex + 1];
     var html = prev
-      ? '<a onclick="openReader(' + (currentIndex - 1) + ')">← ' + esc(prev.title) + '</a>'
+      ? '<a onclick="openReader(' + (currentIndex - 1) + ')">← ' + esc(locPost(prev).title) + '</a>'
       : '<span>' + esc(t("first_post")) + '</span>';
     html += next
-      ? '<a onclick="openReader(' + (currentIndex + 1) + ')">' + esc(next.title) + ' →</a>'
+      ? '<a onclick="openReader(' + (currentIndex + 1) + ')">' + esc(locPost(next).title) + ' →</a>'
       : '<span>' + esc(t("last_post")) + '</span>';
     document.getElementById("readerNav").innerHTML = html;
   }
@@ -816,17 +870,18 @@
   function openReader(i){
     var p = POSTS[i];
     if(!p) return;
+    var lp = locPost(p);
     currentIndex = i;
-    document.getElementById("readerTitle").textContent = p.title;
-    document.getElementById("readerMeta").textContent = p.date + " · " + p.tag
-      + " · 约 " + readMinutes(p) + " 分钟 · " + charCount(p) + " 字";
-    document.getElementById("readerBody").innerHTML = (p.body || []).map(function(line){
+    document.getElementById("readerTitle").textContent = lp.title;
+    document.getElementById("readerMeta").textContent =
+      m("reader_meta_tpl", {date: p.date, tag: locTag(p.tag), n: readMinutes(p), c: charCount(p)});
+    document.getElementById("readerBody").innerHTML = (lp.body || p.body || []).map(function(line){
       return "<p>" + esc(line) + "</p>";
     }).join("");
     renderLike();
     renderFav();
     applyFont();
-    document.getElementById("readerViews").textContent = "👁 " + (VIEWS[p.id] || 0) + " 次阅读";
+    document.getElementById("readerViews").textContent = m("views_tpl", {n: VIEWS[p.id] || 0});
     renderReaderNav();
     pushHistory(p.id);
     renderRecent();
@@ -860,8 +915,8 @@
   /* ===== 后端数据 ===== */
   function setModeHint(online){
     document.getElementById("modeHint").textContent = online
-      ? "已连接后端 · 文章和留言实时同步"
-      : "离线模式 · 数据只保存在本机浏览器";
+      ? m("hint_online")
+      : m("hint_offline");
   }
   function loadPosts(){
     fetch("/api/posts").then(function(r){
@@ -928,7 +983,7 @@
     var textEl = document.getElementById("guestText");
     var name = nameEl.value.trim();
     var text = textEl.value.trim();
-    if(!text){ toast("先写点内容再发布吧"); textEl.focus(); return; }
+    if(!text){ toast(m("toast_guest_empty")); textEl.focus(); return; }
     if(!name) name = "匿名访客";
 
     if(USE_API){
@@ -943,9 +998,9 @@
         GUESTS.unshift(g);
         textEl.value = "";
         renderGuests();
-        toast("留言发布成功");
+        toast(m("toast_guest_ok"));
       }).catch(function(err){
-        toast(err.message || "发布失败，请稍后再试");
+        toast(err.message || m("toast_guest_fail"));
       });
     } else {
       var list = localGuests();
@@ -959,7 +1014,7 @@
       GUESTS = list;
       textEl.value = "";
       renderGuests();
-      toast("留言发布成功（仅本机）");
+      toast(m("toast_guest_local"));
     }
   }
 
@@ -987,9 +1042,17 @@
   function renderGreet(){
     var d = new Date();
     var h = d.getHours();
-    var hello = h < 6 ? "夜深了" : h < 11 ? "早上好" : h < 13 ? "中午好" : h < 18 ? "下午好" : "晚上好";
+    var idx = h < 6 ? 4 : h < 11 ? 0 : h < 13 ? 1 : h < 18 ? 2 : 3;
+    if(curLang === "zh-CN"){
+      var hello = ["早上好", "中午好", "下午好", "晚上好", "夜深了"][idx];
+      document.getElementById("greet").textContent =
+        hello + "，今天是 " + d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+      return;
+    }
+    var c = CT();
+    var arr = (c && c.greet) || ["早上好", "中午好", "下午好", "晚上好", "夜深了"];
     document.getElementById("greet").textContent =
-      hello + "，今天是 " + d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+      arr[idx] + " · " + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   }
   var QUOTES = [
     "慢慢来，比较快。",
@@ -1004,19 +1067,21 @@
   function renderQuote(){
     var d = new Date();
     var day = Math.floor(d.getTime() / 86400000);
-    document.getElementById("dailyQuote").textContent = "今日一句：" + QUOTES[day % QUOTES.length];
+    var c = CT();
+    var arr = (c && c.quotes) || QUOTES;
+    document.getElementById("dailyQuote").textContent = t("quote_prefix") + arr[day % arr.length];
   }
 
   /* ===== 小工具 ===== */
   function copyEmail(){
     var email = "hello@example.com";
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(email).then(function(){ toast("邮箱已复制：" + email); });
+      navigator.clipboard.writeText(email).then(function(){ toast(m("toast_email", {e: email})); });
     } else {
       var ta = document.createElement("textarea");
       ta.value = email; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); toast("邮箱已复制：" + email); }
-      catch(e){ toast("复制失败，邮箱是：" + email); }
+      try { document.execCommand("copy"); toast(m("toast_email", {e: email})); }
+      catch(e){ toast(m("toast_email_fail", {e: email})); }
       document.body.removeChild(ta);
     }
   }
@@ -1024,7 +1089,7 @@
     if(navigator.share){
       navigator.share({title:document.title, url:location.href}).catch(function(){});
     } else {
-      toast("当前浏览器不支持分享，复制地址栏链接即可");
+      toast(m("toast_share"));
     }
   }
   function toast(msg){
@@ -1056,7 +1121,7 @@
     POSTS.forEach(function(p){ total += charCount(p); });
     var latest = POSTS.reduce(function(a, p){ return p.date > a ? p.date : a; }, "");
     document.getElementById("siteStats").textContent =
-      "共 " + POSTS.length + " 篇文章 · " + total + " 字 · 最后更新 " + latest;
+      m("stat_tpl", {n: POSTS.length, c: total, d: latest});
     var hs = document.getElementById("heroStats");
     if(hs){
       hs.innerHTML = '<span class="chip">📝 ' + POSTS.length + '</span>'
