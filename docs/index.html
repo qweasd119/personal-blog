@@ -30,13 +30,15 @@
     line-height:1.7;transition:background .3s,color .3s}
   a{color:inherit}
   button{font-family:inherit}
-  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 
-  nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-  .nav-inner{max-width:720px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px;overflow-x:auto}
-  .nav-inner .logo{font-weight:700;margin-right:auto;white-space:nowrap}
-  .nav-inner a{text-decoration:none;font-size:14px;color:var(--muted);padding:6px 10px;border-radius:8px;white-space:nowrap}
+  nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+  .nav-inner{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px;overflow-x:auto}
+  .nav-inner .logo{font-weight:800;margin-right:auto;white-space:nowrap;letter-spacing:.5px;font-size:16px}
+  .nav-inner a{text-decoration:none;font-size:13px;color:var(--muted);padding:7px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
   .nav-inner a:hover{background:var(--card);color:var(--text)}
+  .lang-sel{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
+    padding:5px 8px;font-size:12px;max-width:110px;outline:none;cursor:pointer;white-space:nowrap}
   .theme-btn{border:1px solid var(--line);background:var(--card);color:var(--text);
     border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
   .accent-dots{display:flex;gap:5px;align-items:center;margin-right:4px}
@@ -68,6 +70,9 @@
   .daily-quote{margin:14px auto 0;max-width:520px;font-size:13px;color:#fff;
     border-left:3px solid rgba(255,255,255,.7);padding:4px 10px;text-align:left;
     background:rgba(255,255,255,.16);border-radius:0 8px 8px 0}
+  .hero-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+  .chip{font-size:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.2);
+    border:1px solid rgba(255,255,255,.35);color:#fff}
   .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   .tag{font-size:12px;padding:4px 12px;border-radius:999px;
     background:var(--card);border:1px solid var(--line);color:var(--muted);cursor:pointer}
@@ -85,19 +90,22 @@
   .tagcloud .tag{margin:0 6px 6px 0}
   .rank-num{font-weight:700;color:var(--accent);margin-right:6px}
 
-  section{margin:36px 0}
-  h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
-  h2::before{content:"";width:4px;height:18px;border-radius:2px;
-    background:linear-gradient(var(--accent),var(--accent2))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  section{margin:44px 0;animation:fadeUp .5s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  h2{font-size:20px;margin:0 0 16px;display:flex;align-items:center;gap:10px;letter-spacing:.5px}
+  h2::before{content:"";width:10px;height:10px;border-radius:3px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));transform:rotate(45deg)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;
+    box-shadow:0 2px 10px rgba(0,0,0,.03)}
 
   .search-box{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
     background:var(--card);color:var(--text);font-size:14px;outline:none;margin-bottom:12px}
   .search-box:focus{border-color:var(--accent)}
 
-  .post{display:block;width:100%;text-align:left;text-decoration:none;margin-bottom:12px;cursor:pointer;
+  #postList{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .post{display:block;width:100%;text-align:left;text-decoration:none;margin-bottom:0;cursor:pointer;
     transition:transform .2s,box-shadow .2s}
-  .post:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+  .post:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.10)}
   .post h3{margin:0 0 6px;font-size:16px}
   .post .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
   .post p{margin:0;font-size:14px;color:var(--muted)}
@@ -197,17 +205,18 @@
 <div class="progress" id="progressBar"></div>
 
 <div class="announce" aria-hidden="true">
-  <div class="announce-track">🎉 博客 v3.0.0 全新改版：渐变首页横幅 · 文章彩色封面 · 阅读排行 · 标签云 · 文章收藏 · 最近阅读 · 字号调节 · 阅读量统计 · 搜索快捷键 /</div>
+  <div class="announce-track">🎉 博客 v4.0.0 全新改版：多语言切换（20 种语言）· 全新界面 · 文章网格 · 阅读进度条 · 文章收藏 · 阅读排行 · 标签云</div>
 </div>
 
 <nav>
   <div class="nav-inner">
     <span class="logo">大肥鱼</span>
-    <a href="#about">关于</a>
-    <a href="#projects">项目</a>
-    <a href="#posts">文章</a>
-    <a href="#archive">归档</a>
-    <a href="#guestbook">留言</a>
+    <a href="#about" data-i18n="about">关于</a>
+    <a href="#projects" data-i18n="projects">项目</a>
+    <a href="#posts" data-i18n="posts">文章</a>
+    <a href="#archive" data-i18n="archive">归档</a>
+    <a href="#guestbook" data-i18n="guestbook">留言</a>
+    <select class="lang-sel" id="langSel" aria-label="Language" onchange="applyLang(this.value)"></select>
     <span class="accent-dots" id="accentDots">
       <button data-accent="indigo" title="靛蓝" aria-label="靛蓝配色" onclick="applyAccent('indigo')"></button>
       <button data-accent="teal" title="青绿" aria-label="青绿配色" onclick="applyAccent('teal')"></button>
@@ -220,23 +229,24 @@
 <div class="wrap">
   <header class="hero" id="home">
     <div class="avatar">大</div>
-    <h1>大肥鱼 <span class="ver-badge">v3.0.0</span></h1>
+    <h1>大肥鱼 <span class="ver-badge">v4.0.0</span></h1>
     <p class="greet" id="greet"></p>
-    <p class="tagline">前端开发者 · 摄影爱好者 · 偶尔写点东西</p>
+    <p class="tagline" data-i18n="tagline">前端开发者 · 摄影爱好者 · 偶尔写点东西</p>
     <div class="daily-quote" id="dailyQuote"></div>
+    <div class="hero-stats" id="heroStats"></div>
     <div class="tags" id="tagBar">
-      <span class="tag active" data-tag="全部">全部</span>
+      <span class="tag active" data-tag="全部" data-i18n="all">全部</span>
       <span class="tag" data-tag="前端">前端</span>
       <span class="tag" data-tag="教程">教程</span>
       <span class="tag" data-tag="生活">生活</span>
       <span class="tag" data-tag="读书">读书</span>
       <span class="tag" data-tag="随笔">随笔</span>
-      <span class="tag" data-tag="__fav__">⭐ 收藏</span>
+      <span class="tag" data-tag="__fav__" data-i18n="fav">⭐ 收藏</span>
     </div>
   </header>
 
   <section id="about">
-    <h2>关于我</h2>
+    <h2 data-i18n="about_me">关于我</h2>
     <div class="card">
       <p style="margin:0 0 10px">你好，我是<strong>大肥鱼</strong>，一名在杭州工作的前端工程师。喜欢把复杂的东西做简单，也喜欢在周末带着相机到处走走。</p>
       <p style="margin:0;color:var(--muted)">这个博客用来记录我的学习笔记、项目复盘和一些生活碎片。如果内容对你有帮助，欢迎留言交流。</p>
@@ -244,7 +254,7 @@
   </section>
 
   <section id="projects">
-    <h2>项目</h2>
+    <h2 data-i18n="projects">项目</h2>
     <div class="projects">
       <div class="card proj">
         <h3>个人博客系统</h3>
@@ -265,7 +275,7 @@
   </section>
 
   <section id="skills">
-    <h2>技能</h2>
+    <h2 data-i18n="skills">技能</h2>
     <div class="card skills">
       <div class="skill">HTML / CSS<div class="bar"><i style="width:92%"></i></div></div>
       <div class="skill">JavaScript<div class="bar"><i style="width:85%"></i></div></div>
@@ -275,49 +285,49 @@
   </section>
 
   <section id="posts">
-    <h2>文章</h2>
+    <h2 data-i18n="posts">文章</h2>
     <div class="posts-tools">
-      <input class="search-box" id="searchBox" placeholder="搜索文章标题或内容…" oninput="renderPosts()">
-      <button class="random-btn" onclick="randomPost()">🎲 随便看看</button>
+      <input class="search-box" id="searchBox" placeholder="搜索文章标题或内容…" data-i18n-ph="search_ph" oninput="renderPosts()">
+      <button class="random-btn" onclick="randomPost()" data-i18n="random">🎲 随便看看</button>
     </div>
     <div class="status" id="modeHint"></div>
     <div id="postList"></div>
   </section>
 
   <section id="archive">
-    <h2>归档</h2>
+    <h2 data-i18n="archive">归档</h2>
     <div class="card" id="archiveList"></div>
   </section>
 
   <section id="recent">
-    <h2>最近阅读</h2>
+    <h2 data-i18n="recent">最近阅读</h2>
     <div class="card" id="recentList"></div>
   </section>
 
   <section id="ranking">
-    <h2>阅读排行</h2>
+    <h2 data-i18n="ranking">阅读排行</h2>
     <div class="card" id="rankList"></div>
   </section>
 
   <section id="tagcloud">
-    <h2>标签</h2>
+    <h2 data-i18n="tags">标签</h2>
     <div class="card tagcloud" id="tagCloud"></div>
   </section>
 
   <section id="guestbook">
-    <h2>留言板</h2>
+    <h2 data-i18n="guestbook">留言板</h2>
     <div class="card">
       <div class="guest-form">
-        <input id="guestName" placeholder="你的名字" maxlength="20">
-        <input id="guestText" placeholder="说点什么…" maxlength="200">
-        <button class="btn" onclick="addGuest()">发布</button>
+        <input id="guestName" placeholder="你的名字" data-i18n-ph="name_ph" maxlength="20">
+        <input id="guestText" placeholder="说点什么…" data-i18n-ph="msg_ph" maxlength="200">
+        <button class="btn" onclick="addGuest()" data-i18n="publish">发布</button>
       </div>
       <div id="guestList"></div>
     </div>
   </section>
 
   <section>
-    <h2>找到我</h2>
+    <h2 data-i18n="contact">找到我</h2>
     <div class="links">
       <a href="mailto:hello@example.com">✉️ 邮箱</a>
       <a href="https://github.com/" target="_blank" rel="noopener">🐙 GitHub</a>
@@ -327,9 +337,10 @@
   </section>
 
   <section id="changelog">
-    <h2>更新日志</h2>
+    <h2 data-i18n="changelog">更新日志</h2>
     <div class="card">
       <ul class="changelog">
+        <li><strong>v4.0.0</strong>：多语言切换（20 种语言，支持 RTL）、界面重构（新导航、卡片网格、渐变首页）、首页统计标签。</li>
         <li><strong>v3.0.0</strong>：首页渐变横幅改版、文章彩色封面、阅读排行 TOP5、标签云、文章收藏与收藏筛选、最近阅读、正文三档字号调节、文章阅读量统计、按 / 快速搜索。</li>
         <li><strong>v2.0.0</strong>：全新首页（问候语、今日一句、版本徽章）、顶部滚动公告条、三套主题配色（靛蓝 / 青绿 / 暖橙）、阅读进度条、阅读时长估算、文章点赞、随机读一篇、上一篇 / 下一篇、复制文章链接、站点统计。</li>
         <li><strong>v1.0.0</strong>：博客上线，支持文章、搜索、标签筛选、归档、留言板、明暗主题。</li>
@@ -339,7 +350,7 @@
 
   <footer>
     <div class="site-stats" id="siteStats"></div>
-    © 2026 大肥鱼 · 用 ❤️ 和原生 HTML 搭建
+    <span data-i18n="footer">© 2026 大肥鱼 · 用 ❤️ 和原生 HTML 搭建</span>
   </footer>
 </div>
 
@@ -352,7 +363,7 @@
     <div class="reader-actions">
       <button id="likeBtn" onclick="toggleLike()">👍 点赞</button>
       <button id="favBtn" onclick="toggleFav()">⭐ 收藏</button>
-      <button onclick="copyPostLink()">🔗 复制文章链接</button>
+      <button onclick="copyPostLink()" data-i18n="copy_link">🔗 复制文章链接</button>
       <button onclick="changeFont(-1)" aria-label="字号减小">A-</button>
       <button onclick="changeFont(0)" aria-label="默认字号">A</button>
       <button onclick="changeFont(1)" aria-label="字号增大">A+</button>
@@ -365,6 +376,7 @@
 <button id="topBtn" onclick="window.scrollTo({top:0})" aria-label="回到顶部">↑</button>
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script>
   /* ===== 内置文章（后端连不上时的兜底） ===== */
   var FALLBACK_POSTS = [
@@ -552,6 +564,42 @@
   var currentTag = "全部";
   var TAG_EMOJI = { "前端": "💻", "教程": "📘", "生活": "☕", "读书": "📚", "随笔": "✏️" };
 
+  /* ===== 多语言 ===== */
+  var curLang = "zh-CN";
+  function t(key){
+    var dict = (window.I18N && I18N[curLang]) || (window.I18N && I18N["en"]) || {};
+    return dict[key] || (window.I18N && I18N["zh-CN"] && I18N["zh-CN"][key]) || key;
+  }
+  function fillLangSelect(){
+    var sel = document.getElementById("langSel");
+    if(!sel || !window.I18N_LANGS) return;
+    I18N_LANGS.forEach(function(pair){
+      var o = document.createElement("option");
+      o.value = pair[0];
+      o.textContent = pair[1];
+      sel.appendChild(o);
+    });
+  }
+  function applyLang(code){
+    if(!window.I18N || !I18N[code]) code = "en";
+    curLang = code;
+    try { localStorage.setItem("blog-lang", code); } catch(e){}
+    document.documentElement.lang = code;
+    document.documentElement.dir = (window.RTL_LANGS && RTL_LANGS.indexOf(code) > -1) ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.placeholder = t(el.getAttribute("data-i18n-ph"));
+    });
+    var mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    document.getElementById("themeBtn").textContent = mode === "dark" ? t("light") : t("dark");
+    renderPosts(); renderArchive(); renderRecent(); renderRanking(); renderTagCloud(); renderGuests();
+    if(currentIndex > -1 && document.getElementById("overlay").classList.contains("show")){
+      renderLike(); renderFav(); renderReaderNav();
+    }
+  }
+
   /* ===== 文章渲染 ===== */
   function renderPosts(){
     var keyword = document.getElementById("searchBox").value.trim().toLowerCase();
@@ -573,7 +621,7 @@
           + '<h3>' + esc(p.title) + '</h3>'
           + '<div class="meta">' + esc(p.date) + ' · ' + esc(p.tag) + ' · 约 ' + readMinutes(p) + ' 分钟 · 👁 ' + (VIEWS[p.id] || 0) + '</div>'
           + '<p>' + esc(p.summary) + '</p>'
-          + '<span class="more">阅读全文 →</span></button>';
+          + '<span class="more">' + esc(t("read_more")) + '</span></button>';
       });
     }
     document.getElementById("postList").innerHTML = html;
@@ -614,7 +662,7 @@
     var p = POSTS[currentIndex];
     if(!p) return;
     var btn = document.getElementById("likeBtn");
-    btn.textContent = isLiked(p.id) ? "❤️ 已点赞" : "👍 点赞";
+    btn.textContent = isLiked(p.id) ? t("liked") : t("like");
     btn.classList.toggle("liked", isLiked(p.id));
   }
   function toggleLike(){
@@ -632,7 +680,7 @@
     var p = POSTS[currentIndex];
     if(!p) return;
     var btn = document.getElementById("favBtn");
-    btn.textContent = isFav(p.id) ? "⭐ 已收藏" : "⭐ 收藏";
+    btn.textContent = isFav(p.id) ? t("faved") : t("fav");
     btn.classList.toggle("liked", isFav(p.id));
   }
   function toggleFav(){
@@ -758,10 +806,10 @@
     var next = POSTS[currentIndex + 1];
     var html = prev
       ? '<a onclick="openReader(' + (currentIndex - 1) + ')">← ' + esc(prev.title) + '</a>'
-      : '<span>已经是第一篇</span>';
+      : '<span>' + esc(t("first_post")) + '</span>';
     html += next
       ? '<a onclick="openReader(' + (currentIndex + 1) + ')">' + esc(next.title) + ' →</a>'
-      : '<span>已经是最后一篇</span>';
+      : '<span>' + esc(t("last_post")) + '</span>';
     document.getElementById("readerNav").innerHTML = html;
   }
 
@@ -853,7 +901,7 @@
   function renderGuests(){
     var html = "";
     if(!GUESTS.length){
-      html = '<div class="empty">还没有留言，来抢个沙发吧～</div>';
+      html = '<div class="empty">' + esc(t("empty_guest")) + '</div>';
     } else {
       GUESTS.forEach(function(g){
         html += '<div class="msg"><span class="who">' + esc(g.name) + '</span>'
@@ -916,10 +964,10 @@
   }
 
   /* ===== 主题 ===== */
-  function applyTheme(t){
-    document.documentElement.setAttribute("data-theme", t);
-    localStorage.setItem("blog-theme", t);
-    document.getElementById("themeBtn").textContent = t === "dark" ? "☀️ 日间" : "🌙 夜间";
+  function applyTheme(mode){
+    document.documentElement.setAttribute("data-theme", mode);
+    localStorage.setItem("blog-theme", mode);
+    document.getElementById("themeBtn").textContent = mode === "dark" ? t("light") : t("dark");
   }
   function toggleTheme(){
     var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1009,6 +1057,12 @@
     var latest = POSTS.reduce(function(a, p){ return p.date > a ? p.date : a; }, "");
     document.getElementById("siteStats").textContent =
       "共 " + POSTS.length + " 篇文章 · " + total + " 字 · 最后更新 " + latest;
+    var hs = document.getElementById("heroStats");
+    if(hs){
+      hs.innerHTML = '<span class="chip">📝 ' + POSTS.length + '</span>'
+        + '<span class="chip">✍️ ' + total + '</span>'
+        + '<span class="chip">v4.0.0</span>';
+    }
   }
 
   /* ===== 深链：#post-xxx ===== */
@@ -1027,6 +1081,11 @@
     applyAccent(localStorage.getItem("blog-accent") || "indigo");
     var fl = parseInt(localStorage.getItem("blog-font"), 10);
     if(!isNaN(fl)) fontLevel = Math.max(0, Math.min(FONT_SIZES.length - 1, fl));
+    fillLangSelect();
+    var savedLang = localStorage.getItem("blog-lang") || "zh-CN";
+    if(!window.I18N || !I18N[savedLang]) savedLang = "zh-CN";
+    document.getElementById("langSel").value = savedLang;
+    applyLang(savedLang);
     renderGreet();
     renderQuote();
     renderPosts();
